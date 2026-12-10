@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NovaVerse Saga</title>
+<meta name="description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<link rel="canonical" href="https://novaversesaga.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NovaVerse Saga">
+<meta property="og:title" content="NovaVerse Saga — There's a world beyond the sky">
+<meta property="og:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<meta property="og:url" content="https://novaversesaga.com/">
+<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NovaVerse Saga">
+<meta name="twitter:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+
 
     <style>
 
@@ -25,6 +38,8 @@
 
             width:100vw;
             height:100vh;
+            height:100dvh;
+            position:relative;
 
             background:#000;
 
@@ -77,6 +92,8 @@
                 0 0 40px rgba(95,220,255,.7);
         }
 
+        .skip-intro{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:20px;color:#bceaff;font:14px system-ui,sans-serif;padding:12px;z-index:2;text-decoration:underline}
+        .enter-button:focus-visible,.skip-intro:focus-visible{outline:2px solid #fff;outline-offset:4px}
     </style>
 
 </head>
@@ -86,6 +103,7 @@
 <section class="intro-screen">
 
     <button
+        type="button"
         id="enterButton"
         class="enter-button">
 
@@ -96,7 +114,7 @@
     <video
         id="introVideo"
         class="intro-video"
-        playsinline>
+        playsinline preload="none" aria-label="NovaVerse introductory video">
 
         <source
             src="video/novaversal-studios-intro.mp4"
@@ -104,6 +122,7 @@
 
     </video>
 
+    <a href="home.html" class="skip-intro">Skip intro</a>
 </section>
 
 <script>
@@ -111,6 +130,12 @@
 const enterButton = document.getElementById("enterButton");
 const introVideo  = document.getElementById("introVideo");
 
+const goHome = () => { window.location.href = "home.html"; };
+introVideo.addEventListener("error", goHome);
+introVideo.querySelector("source").addEventListener("error", goHome);
+let loadTimer;
+introVideo.addEventListener("playing", () => clearTimeout(loadTimer));
+introVideo.addEventListener("waiting", () => { clearTimeout(loadTimer); loadTimer = setTimeout(goHome, 12000); });
 document.body.style.backgroundColor = "#000";
 
 enterButton.addEventListener("click", async () => {
@@ -119,7 +144,8 @@ enterButton.addEventListener("click", async () => {
 
     introVideo.style.display = "block";
 
-    introVideo.currentTime = 0;
+    loadTimer = setTimeout(goHome, 12000);
+    try { introVideo.currentTime = 0; } catch {}
     introVideo.muted = false;
 
     try{
@@ -142,7 +168,7 @@ introVideo.addEventListener("ended", () => {
     activada por defecto.
     */
 
-    localStorage.setItem("musicEnabled","true");
+    try { if (localStorage.getItem("musicEnabled") === null) localStorage.setItem("musicEnabled","true"); } catch {}
 
     document.body.style.backgroundColor = "#000";
 
