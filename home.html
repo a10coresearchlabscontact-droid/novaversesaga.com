@@ -32,6 +32,7 @@ body{display:block;color:#edfaff}
 .nv-footer p{margin:0 0 9px}
 .nv-drawer[hidden]{display:none}
 .nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:#04142bf5;box-shadow:0 0 28px #078cff66;backdrop-filter:blur(15px)}
+.nv-drawer{max-height:calc(100% - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
 .nv-drawer h2{font:700 14px Georgia,serif;letter-spacing:.17em;color:#bcefff;margin:0 0 8px}
 .nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:13px Georgia,serif;padding:8px 4px;cursor:pointer}
 .nv-drawer button:last-child{border:0}
@@ -44,7 +45,7 @@ body{display:block;color:#edfaff}
 
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
 <div class="nv-hero">
-<img class="nv-art" src="images/novaverse-mobile-master.webp" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="864" height="1536" fetchpriority="high">
+<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="864" height="1536" fetchpriority="high"></picture>
 <div class="nv-top">
 <button type="button" class="nv-icon" id="nvMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="nvDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button type="button" class="nv-icon" id="nvMusic" aria-label="Turn music on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path id="nvMuteLine" d="M3 3l18 18"/></svg></button>
