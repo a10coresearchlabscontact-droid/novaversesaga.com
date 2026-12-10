@@ -1,7 +1,139 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaVerse Saga — Coming Soon</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020917}body{display:grid;place-items:center;font-family:Georgia,serif;color:white}.stage{position:relative;width:min(100vw,calc(100dvh * 7000 / 3858));aspect-ratio:7000/3858;background:url('images/home-master-background.png') center/contain no-repeat;container-type:inline-size}.menu{position:absolute;top:25%;left:13.25%;width:73.5%;height:3.9%;display:grid;grid-template-columns:.75fr .78fr .98fr 1.15fr .78fr 1.05fr 1.35fr 1.12fr 1.08fr;align-items:center;text-align:center;font-size:1cqw;font-weight:bold;line-height:1.05;text-shadow:0 0 5px white,0 0 10px #50d2ff}.soon{position:absolute;left:50%;bottom:12.5%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(12px,2.3cqw,38px);font-weight:bold;letter-spacing:.22em;color:#e5faff;text-shadow:0 0 8px #00cfff,0 0 20px #007bff;background:radial-gradient(ellipse,#071a36dd,transparent 75%);padding:.25em 1em}.music{position:absolute;right:6.2%;bottom:6.4%;border:1px solid #5fdcff;border-radius:999px;background:#061b38;color:white;font:bold clamp(8px,.85cqw,13px) Georgia;padding:.65em 1.2em;box-shadow:0 0 10px #5fdcff88;cursor:pointer}
+
+/* Mobile immersive layer: desktop stage remains unchanged. */
+.nv-mobile{display:none}
+@media (max-width:900px) and (orientation:portrait){
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;background:#020817}
+body{display:block;color:#edfaff}
+.stage{display:none}
+.nv-mobile{display:block;position:relative;max-width:900px;margin:auto;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 55%,#102552,#020817 70%);isolation:isolate}
+.nv-hero{position:relative;aspect-ratio:9/16;overflow:hidden;background:#020817 url('images/home-master-background.png') center/cover no-repeat}
+.nv-art{display:block;width:100%;height:100%;object-fit:contain}
+.nv-top{position:absolute;z-index:4;top:calc(8px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.nv-icon{pointer-events:auto;display:grid;place-items:center;width:46px;height:46px;border:1px solid #68ddff99;border-radius:50%;color:#e9fbff;background:#03142cce;box-shadow:0 0 14px #25aaff55,inset 0 0 10px #24bfff44;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nv-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nv-icon[aria-pressed=true]{color:#a0efff;box-shadow:0 0 15px #36ccff,inset 0 0 12px #36ccff66}
+.nv-icon:active,.nv-tile:active,.nv-drawer button:active{transform:scale(.96);filter:brightness(1.5)}
+.nv-content{position:relative;z-index:1;margin-top:-14%;padding:0 14px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,#030c20 26%,#020817 90%);text-align:center}
+.nv-soon{position:relative;display:grid;place-items:center;min-height:60px;margin:0 auto 13px;font-size:clamp(19px,6.4vw,46px);font-weight:bold;letter-spacing:.17em;white-space:nowrap;color:#e8fcff;text-shadow:0 0 5px white,0 0 15px #37cfff,0 0 30px #087dff;animation:nv-pulse 3.6s ease-in-out infinite}
+.nv-soon:before,.nv-soon:after{content:"";position:absolute;height:2px;left:3%;right:3%;background:linear-gradient(90deg,transparent,#56d9ff,white,#56d9ff,transparent);box-shadow:0 0 9px #29d4ff}
+.nv-soon:before{top:3px}.nv-soon:after{bottom:3px}
+@keyframes nv-pulse{50%{text-shadow:0 0 8px white,0 0 23px #36ceff,0 0 44px #008cff;filter:brightness(1.25)}}
+.nv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nv-tile{position:relative;min-height:52px;padding:7px 5px;color:#f3faff;background:linear-gradient(140deg,#173f6d,#041128 65%);border:1px solid #6adfff;border-radius:3px 12px 3px 12px;font:700 clamp(10px,2.6vw,15px)/1.25 Georgia,serif;letter-spacing:.035em;text-shadow:0 0 6px #69dfff;box-shadow:inset 0 0 10px #1b9aff44,0 0 7px #38baff38;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nv-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#b3f5ff99 50%,transparent 80%);transform:translateX(-140%);pointer-events:none}
+.nv-tile.nv-flash:after{animation:nv-scan .48s ease-out}
+@keyframes nv-scan{to{transform:translateX(140%)}}
+.nv-feedback{min-height:1.3em;margin:12px 0 0;color:#a3d8ee;font:12px/1.4 system-ui,sans-serif}
+.nv-tagline{margin:18px 0 16px;color:#efcf91;font-style:italic;font-size:clamp(11px,3vw,20px);letter-spacing:.13em;text-shadow:0 0 10px #f6a33c77}
+.nv-footer{border-top:1px solid #427ca452;padding:16px 4px 0;color:#c4d4e8;font:11px/1.55 system-ui,sans-serif}
+.nv-footer p{margin:0 0 9px}
+.nv-drawer[hidden]{display:none}
+.nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:#04142bf5;box-shadow:0 0 28px #078cff66;backdrop-filter:blur(15px)}
+.nv-drawer{max-height:calc(100% - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+.nv-drawer h2{font:700 14px Georgia,serif;letter-spacing:.17em;color:#bcefff;margin:0 0 8px}
+.nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:13px Georgia,serif;padding:8px 4px;cursor:pointer}
+.nv-drawer button:last-child{border:0}
+.nv-mobile button:focus-visible{outline:2px solid #ffdb9d;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.nv-soon,.nv-tile.nv-flash:after{animation:none}.nv-icon:active,.nv-tile:active,.nv-drawer button:active{transform:none}}
+}
+
+/* Art-directed mobile composition: use the original approved portrait,
+   not the flattened reference poster, so every control stays interactive. */
+@media (max-width:900px) and (orientation:portrait){
+.nv-mobile{max-width:650px;background:#020817 url('images/novaverse-mobile-master.webp') center bottom/100% auto no-repeat}
+.nv-hero{aspect-ratio:864/1390;background:#020817;overflow:hidden}
+.nv-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.nv-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 19% 29%,#36b7ff25,transparent 21%),linear-gradient(0deg,#020817 0%,transparent 12%);animation:nv-atmosphere 7s ease-in-out infinite}
+@keyframes nv-atmosphere{50%{opacity:.45}}
+.nv-top{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
+.nv-icon{border-radius:9px;background:#031126d9}
+.nv-content{margin-top:-8%;padding:0 12px calc(15px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#020817e8 18%,#020817f2 62%,#020817df);z-index:2}
+.nv-soon{min-height:54px;margin:0 auto 12px;font-size:clamp(20px,6.4vw,44px);letter-spacing:.17em;text-shadow:0 0 5px #fff,0 0 16px #79eaff,0 0 30px #068cff}
+.nv-soon:before{height:1px;top:50%;left:0;right:0;background:linear-gradient(90deg,transparent,#6be3ff 5%,transparent 13%,transparent 87%,#6be3ff 95%,transparent);box-shadow:none}
+.nv-soon:after{bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#138bff 17%,#97edff 49%,white 50%,#97edff 51%,#138bff 83%,transparent);box-shadow:0 3px 13px #007bff}
+.nv-grid{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nv-tile{min-height:46px;padding:6px 9px;border:0;border-radius:0;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);background:linear-gradient(135deg,#b1eeff,#225a91 30%,#9ce7ff 50%,#1a4977 74%,#9ce7ff);box-shadow:none;isolation:isolate;font-size:clamp(10px,2.7vw,16px);letter-spacing:.03em}
+.nv-tile:before{content:"";position:absolute;z-index:-1;inset:1px;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);background:linear-gradient(160deg,#173d63,#05152a 57%,#0d3155);box-shadow:inset 0 0 12px #22b6ff88}
+.nv-tile.nv-flash:before{background:linear-gradient(160deg,#226ca1,#0b284f 57%,#174c78)}
+.nv-tile:focus-visible{background:#ffd69a}
+.nv-feedback{margin:7px 0 0;min-height:17px;font-size:11px}
+.nv-tagline{position:relative;margin:10px 0 14px;padding:0 0 13px;font-size:clamp(11px,3.2vw,19px);letter-spacing:.12em;white-space:normal}
+.nv-tagline:after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#d67729 30%,#fff3b0 50%,#d67729 70%,transparent);box-shadow:0 0 10px #ff9e42}
+.nv-footer{border:0;padding:0 8px;font-size:10px;line-height:1.45}
+.nv-footer p{margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){.nv-hero:after{animation:none}}
+}
 </style></head><body><main class="stage" aria-label="NovaVerse illustrated universe">
 <div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>NOVAVERSE<br>APP</span><span>MORE TO<br>COME...</span></div>
 <div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="auto" src="audio/novaverse-anthem.mp3"></audio></main>
-<script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);b.onclick=()=>{if(a.paused)a.play().catch(sync);else a.pause()};if(localStorage.getItem('musicEnabled')==='true')a.play().catch(sync);sync();</script></body></html>
+
+<main class="nv-mobile" aria-label="NovaVerse mobile experience">
+<div class="nv-hero">
+<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="864" height="1536" fetchpriority="high"></picture>
+<div class="nv-top">
+<button type="button" class="nv-icon" id="nvMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="nvDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button type="button" class="nv-icon" id="nvMusic" aria-label="Turn music on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path id="nvMuteLine" d="M3 3l18 18"/></svg></button>
+</div>
+<nav id="nvDrawer" class="nv-drawer" aria-label="NovaVerse navigation" hidden>
+<h2>EXPLORE NOVAVERSE</h2>
+<button type="button" id="nvHome">HOME</button>
+<button type="button" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
+<button type="button" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
+<button type="button" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
+<button type="button" data-nv-label="Music" data-nv-message="The NovaVerse music collection is coming soon.">MUSIC</button>
+<button type="button" data-nv-label="Games &amp; Trivia" data-nv-message="Games and challenges are coming soon.">GAMES &amp; TRIVIA</button>
+<button type="button" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button>
+<button type="button" data-nv-label="NovaVerse App" data-nv-message="The app is coming soon.">NOVAVERSE APP</button>
+<button type="button" data-nv-label="More" data-nv-message="More discoveries await.">MORE TO COME…</button>
+<button type="button" id="nvEffects" aria-pressed="true">SOUND EFFECTS: ON</button>
+</nav>
+</div>
+<section class="nv-content" aria-label="Coming soon">
+<h1 class="nv-soon">COMING SOON</h1>
+<nav class="nv-grid" aria-label="Upcoming experiences"><button type="button" class="nv-tile" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
+<button type="button" class="nv-tile" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
+<button type="button" class="nv-tile" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
+<button type="button" class="nv-tile" data-nv-label="Music" data-nv-message="The NovaVerse music collection is coming soon.">MUSIC</button>
+<button type="button" class="nv-tile" data-nv-label="Games &amp; Trivia" data-nv-message="Games and challenges are coming soon.">GAMES &amp; TRIVIA</button>
+<button type="button" class="nv-tile" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button></nav>
+<p class="nv-feedback" id="nvFeedback" role="status" aria-live="polite">The adventure is just beginning.</p>
+<p class="nv-tagline">THERE’S A WORLD BEYOND THE SKY.</p>
+<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, NovaVerse App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
+</section>
+</main>
+
+<script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);b.onclick=()=>{if(a.paused)a.play().catch(sync);else a.pause()};if(localStorage.getItem('musicEnabled')==='true')a.play().catch(sync);sync();</script><script>
+(()=>{
+const root=document.querySelector('.nv-mobile'),menu=document.getElementById('nvMenu'),drawer=document.getElementById('nvDrawer'),music=document.getElementById('nvMusic'),audio=document.getElementById('music'),feedback=document.getElementById('nvFeedback'),effectsBtn=document.getElementById('nvEffects'),line=document.getElementById('nvMuteLine');
+const read=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+let effects=read('nvEffectsEnabled','true')==='true',ctx,unlockAttempted=false;
+function effect(kind='tap'){
+ if(!effects)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx??=new AC();const play=()=>{if(ctx.state!=='running')return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='open'?520:950,t);o.frequency.exponentialRampToValueAtTime(kind==='open'?1040:540,t+.15);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2);const bell=ctx.createOscillator(),bg=ctx.createGain();bell.type='triangle';bell.frequency.setValueAtTime(kind==='open'?1560:1320,t);bell.frequency.exponentialRampToValueAtTime(kind==='open'?2080:780,t+.18);bg.gain.setValueAtTime(.0001,t);bg.gain.exponentialRampToValueAtTime(.018,t+.015);bg.gain.exponentialRampToValueAtTime(.0001,t+.24);bell.connect(bg);bg.connect(ctx.destination);bell.start(t);bell.stop(t+.25)};
+  if(ctx.state!=='running')ctx.resume().then(play).catch(()=>{});else play();
+ }catch{}
+}
+function syncMobile(){const on=!audio.paused;music.setAttribute('aria-pressed',String(on));music.setAttribute('aria-label',on?'Turn music off':'Turn music on');line.style.display=on?'none':''}
+function closeDrawer(focus=false){drawer.hidden=true;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');if(focus)menu.focus()}
+function syncEffects(){effectsBtn.setAttribute('aria-pressed',String(effects));effectsBtn.textContent='SOUND EFFECTS: '+(effects?'ON':'OFF')}
+audio.addEventListener('play',syncMobile);audio.addEventListener('pause',syncMobile);
+menu.addEventListener('click',()=>{effect('open');if(drawer.hidden){drawer.hidden=false;menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation')}else closeDrawer()});
+music.addEventListener('click',async()=>{effect();unlockAttempted=true;if(audio.paused){try{await audio.play();save('musicEnabled','true')}catch{feedback.textContent='Music could not start. Tap the music icon to retry.'}}else{audio.pause();save('musicEnabled','false')}syncMobile()});
+root.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;
+ if(button!==music&&!unlockAttempted&&read('musicEnabled','false')==='true'&&audio.paused){unlockAttempted=true;audio.play().catch(()=>{});}
+ if(button.dataset.nvMessage){effect('open');button.classList.remove('nv-flash');void button.offsetWidth;button.classList.add('nv-flash');feedback.textContent=button.dataset.nvMessage;if(drawer.contains(button)){closeDrawer(true);feedback.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+});
+document.getElementById('nvHome').addEventListener('click',()=>{effect();closeDrawer(true);window.scrollTo({top:0,behavior:'auto'})});
+effectsBtn.addEventListener('click',()=>{effects=!effects;save('nvEffectsEnabled',String(effects));syncEffects();if(effects)effect()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeDrawer(true)});
+document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))closeDrawer()});
+syncMobile();syncEffects();
+})();
+</script></body></html>
