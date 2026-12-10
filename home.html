@@ -1,4 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title>
+<meta name="description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<link rel="canonical" href="https://novaversesaga.com/home.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NovaVerse Saga">
+<meta property="og:title" content="NovaVerse Saga — There's a world beyond the sky">
+<meta property="og:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<meta property="og:url" content="https://novaversesaga.com/home.html">
+<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NovaVerse Saga">
+<meta name="twitter:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
+<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020917}body{display:grid;place-items:center;font-family:Georgia,serif;color:white}.stage{position:relative;width:min(100vw,calc(100dvh * 7000 / 3858));aspect-ratio:7000/3858;background:url('images/home-master-background.png') center/contain no-repeat;container-type:inline-size}.menu{position:absolute;top:25%;left:13.25%;width:73.5%;height:3.9%;display:grid;grid-template-columns:.75fr .78fr .98fr 1.15fr .78fr 1.05fr 1.35fr 1.12fr 1.08fr;align-items:center;text-align:center;font-size:1cqw;font-weight:bold;line-height:1.05;text-shadow:0 0 5px white,0 0 10px #50d2ff}.soon{position:absolute;left:50%;bottom:12.5%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(12px,2.3cqw,38px);font-weight:bold;letter-spacing:.22em;color:#e5faff;text-shadow:0 0 8px #00cfff,0 0 20px #007bff;background:radial-gradient(ellipse,#071a36dd,transparent 75%);padding:.25em 1em}.music{position:absolute;right:6.2%;bottom:6.4%;border:1px solid #5fdcff;border-radius:999px;background:#061b38;color:white;font:bold clamp(8px,.85cqw,13px) Georgia;padding:.65em 1.2em;box-shadow:0 0 10px #5fdcff88;cursor:pointer}
 
@@ -68,7 +81,7 @@ body{display:block;color:#edfaff}
 }
 </style></head><body><main class="stage" aria-label="NovaVerse illustrated universe">
 <div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>NOVAVERSE<br>APP</span><span>MORE TO<br>COME...</span></div>
-<div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="auto" src="audio/novaverse-anthem.mp3"></audio></main>
+<div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="none" src="audio/novaverse-anthem.mp3"></audio></main>
 
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
 <div class="nv-hero">
@@ -105,7 +118,7 @@ body{display:block;color:#edfaff}
 </section>
 </main>
 
-<script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);b.onclick=()=>{if(a.paused)a.play().catch(sync);else a.pause()};if(localStorage.getItem('musicEnabled')==='true')a.play().catch(sync);sync();</script><script>
+<script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);const pref=()=>{try{return localStorage.getItem('musicEnabled')}catch{return null}};const remember=(v)=>{try{localStorage.setItem('musicEnabled',v)}catch{}};b.onclick=async()=>{if(a.paused){try{await a.play();remember('true')}catch{sync()}}else{a.pause();remember('false')}};if(pref()==='true')a.play().catch(sync);sync();</script><script>
 (()=>{
 const root=document.querySelector('.nv-mobile'),menu=document.getElementById('nvMenu'),drawer=document.getElementById('nvDrawer'),music=document.getElementById('nvMusic'),audio=document.getElementById('music'),feedback=document.getElementById('nvFeedback'),effectsBtn=document.getElementById('nvEffects'),line=document.getElementById('nvMuteLine');
 const read=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}};
