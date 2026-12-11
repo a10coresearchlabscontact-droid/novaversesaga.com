@@ -1,0 +1,50 @@
+.nv-institute{display:none}
+@media(max-width:900px) and (orientation:portrait){
+.nv-institute{display:block;position:relative;overflow:hidden;text-align:center;background:#030b19;color:#e5edf9;padding:0 0 42px;--group:#75cfff;font-family:Georgia,serif}
+.nvi-scene{position:relative;min-height:300px;aspect-ratio:1.08;background:linear-gradient(0deg,#030b19 0%,transparent 48%),url('images/institute/campus.jpg') center/cover no-repeat}
+.nvi-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#030b19,transparent 22%);pointer-events:none}
+.nvi-scene span{position:absolute;bottom:8%;inset-inline:10%;font-size:11px;letter-spacing:.28em;color:#ffdf9f;text-shadow:0 2px 8px #000}
+.nvi-inner{max-width:520px;margin:auto;padding:0 20px}
+.nvi-crest{width:92px;height:auto;margin:-36px auto 12px;position:relative;filter:drop-shadow(0 0 15px #c59b5860)}
+.nvi-kicker{font:600 10px/1.5 system-ui;letter-spacing:.25em;color:#dfc58e}
+.nvi-title{font:700 clamp(23px,6vw,36px)/1.15 Georgia;color:#e9d4a4;letter-spacing:.04em;margin:9px 0}
+.nvi-motto{font:italic 17px/1.5 Georgia;color:#f0d8a4;margin:10px 0}
+.nvi-copy{font:14px/1.65 system-ui;color:#d6e1ed;margin:12px auto}
+.nvi-rule{height:1px;background:linear-gradient(90deg,transparent,#bda56b,transparent);margin:22px auto;max-width:320px}
+.nvi-lang{display:inline-flex;gap:3px;border:1px solid #a99567;border-radius:25px;padding:3px}
+.nvi-lang button{border:0;border-radius:20px;background:none;color:#e4d6ba;padding:9px 17px;font:600 11px system-ui;min-height:40px}
+.nvi-lang button[aria-pressed=true]{background:#d6ba82;color:#071020}
+.nvi-btn,.nvi-answer{display:block;width:100%;min-height:44px;padding:12px;border:1px solid #9d865b;border-radius:6px;background:#0c2035;color:#f1d8a7;font:600 12px/1.5 system-ui;letter-spacing:.06em;cursor:pointer}
+.nvi-btn{margin:10px auto;max-width:340px}
+.nvi-btn.primary{background:linear-gradient(120deg,#102d4b,#07121f);border-color:#6bc7fc;box-shadow:0 0 16px #2596cc38;color:#c5edff}
+.nvi-btn:disabled{opacity:.45;cursor:default}
+.nvi-panel{margin:20px auto 0;padding:18px 14px;border:1px solid #6f91b24d;border-radius:12px;background:radial-gradient(ellipse at 50% 10%,#0a2948,#050d19 75%);box-shadow:0 8px 25px #0006}
+.nvi-panel[hidden],.nvi-btn[hidden],.nvi-result[hidden],.nvi-options[hidden]{display:none!important}
+.nvi-cube{max-width:205px;margin:0 auto;display:block;filter:drop-shadow(0 0 15px #45b8ff55)}
+.nvi-cube .pulse{animation:nvi-breathe 3s infinite alternate}
+@keyframes nvi-breathe{from{opacity:.35}to{opacity:.85}}
+.nvi-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 12px}
+.nvi-group{padding:7px 2px 10px;border:1px solid color-mix(in srgb,var(--g) 55%,#172538);border-radius:7px;background:#08121e;color:var(--g);font:700 10px system-ui}
+.nvi-group svg{display:block;width:75%;max-width:80px;margin:5px auto}
+.nvi-question{font:700 19px/1.4 Georgia;color:#f1e5cf}
+.nvi-answer{text-align:left;margin:9px 0;letter-spacing:0;background:#0b1c2e;color:#e6edf6;border-color:#50718b;font-size:14px;font-weight:500}
+.nvi-answer:hover,.nvi-answer:focus-visible{border-color:#91d9ff;background:#123451}
+.nvi-progress{height:4px;border-radius:4px;background:#19334c;overflow:hidden;margin:12px 0 19px}
+.nvi-progress span{display:block;height:100%;background:#6ed5ff;transition:width .25s}
+.nvi-result{padding:18px 0}
+.nvi-result h3{font:700 28px Georgia;color:var(--group);margin:12px 0}
+.nvi-result .nvi-group{max-width:140px;margin:auto;font-size:13px}
+.nvi-linker{width:180px;height:auto;display:block;margin:12px auto;filter:drop-shadow(0 0 15px color-mix(in srgb,var(--group) 60%,transparent))}
+.nvi-controls{text-align:left;font:13px/1.5 system-ui}
+.nvi-controls label{display:block;color:#d6e1ed;margin:10px 0 5px}
+.nvi-controls select{width:100%;min-height:44px;background:#08192a;color:#e6f0ff;border:1px solid #657d91;border-radius:6px;padding:8px;font:14px system-ui}
+.nvi-note{font:11px/1.55 system-ui;color:#a7b6c7;margin:16px 0}
+.nvi-id{border:1px solid var(--group);border-radius:10px;padding:14px;margin:14px 0;background:#061421}
+.nvi-id strong{color:var(--group)}
+.nvi-reference{display:block;max-width:120px;height:auto;margin:8px auto;border-radius:8px}
+.nvi-institute-link{max-width:300px;margin:18px auto 6px}
+.nvi-reveal{transition:opacity .6s,transform .6s}
+.nvi-reveal.nvi-wait{opacity:0;transform:translateY(18px)}
+.nvi-reveal:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.nvi-reveal,.nvi-reveal.nvi-wait{opacity:1;transform:none;transition:none}.nvi-cube .pulse{animation:none}}
+}
