@@ -101,9 +101,9 @@ body{display:block;color:#edfaff}
   .nv-hero picture:before{content:none}
   .nv-art{position:relative;inset:auto;z-index:1;display:block;width:100%;height:auto;max-width:none;object-fit:contain;object-position:50% 50%}
   .nv-hero:after{z-index:2;background:linear-gradient(0deg,#020817 0%,transparent 5%);animation:none}
-  /* NV-009: lift only the lower controls into the dark foreground when the full-width art and controls exceed the first viewport. */
+  /* NV-010: guarantee a visible upward offset even on Safari with changing browser chrome; preserve full-width artwork. */
   .nv-content{
-    --nv-fold-overlap:clamp(0px,calc(min(100vw,650px) * 1.5 + 190px + max(8px,env(safe-area-inset-bottom,0px)) - 100svh),96px);
+    --nv-fold-overlap:clamp(64px,calc(min(150vw,975px) + 210px + max(8px,env(safe-area-inset-bottom,0px)) - 100svh),112px);
     margin:calc(0px - var(--nv-fold-overlap)) 0 0;
     padding:0 10px;z-index:2;min-width:0;
     background:linear-gradient(180deg,#02081722 0%,#020817eb 44px,#051126 55%,#020817);
