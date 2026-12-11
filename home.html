@@ -46,8 +46,8 @@ body{display:block;color:#edfaff}
 .nv-drawer[hidden]{display:none}
 .nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:#04142bf5;box-shadow:0 0 28px #078cff66;backdrop-filter:blur(15px)}
 .nv-drawer{max-height:calc(100% - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
-.nv-drawer h2{font:700 14px Georgia,serif;letter-spacing:.17em;color:#bcefff;margin:0 0 8px}
-.nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:13px Georgia,serif;padding:8px 4px;cursor:pointer}
+.nv-drawer h2{font:700 14px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.16em;color:#bcefff;margin:0 0 8px;text-shadow:0 0 10px #39cfff77}
+.nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:600 13px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.065em;padding:8px 4px;cursor:pointer}
 .nv-drawer button:last-child{border:0}
 .nv-mobile button:focus-visible{outline:2px solid #ffdb9d;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.nv-soon,.nv-tile.nv-flash:after{animation:none}.nv-icon:active,.nv-tile:active,.nv-drawer button:active{transform:none}}
@@ -108,7 +108,7 @@ body{display:block;color:#edfaff}
 }
 
 </style></head><body><main class="stage" aria-label="NovaVerse illustrated universe">
-<div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>ATENCIA<br>APP</span><span>MORE TO<br>COME...</span></div>
+<div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>AtencIA™<br>App</span><span>MORE TO<br>COME...</span></div>
 <div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="none" src="audio/novaverse-anthem.mp3"></audio></main>
 
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
@@ -128,7 +128,7 @@ body{display:block;color:#edfaff}
 <button type="button" data-nv-label="Soundtrack" data-nv-message="The NovaVerse original soundtrack is coming soon.">SOUNDTRACK</button>
 <button type="button" data-nv-label="Games &amp; Trivia" data-nv-message="Games and challenges are coming soon.">GAMES &amp; TRIVIA</button>
 <button type="button" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button>
-<button type="button" data-nv-label="AtencIA App" data-nv-message="The AtencIA App is coming soon.">ATENCIA APP</button>
+<button type="button" data-nv-label="AtencIA™ App" data-nv-message="The AtencIA™ App is coming soon.">AtencIA™ App</button>
 <button type="button" data-nv-label="More" data-nv-message="More discoveries await.">MORE TO COME…</button>
 <button type="button" id="nvEffects" aria-pressed="true">SOUND EFFECTS: ON</button>
 </nav>
@@ -145,7 +145,7 @@ body{display:block;color:#edfaff}
 <p class="nv-tagline">THERE’S A WORLD BEYOND THE SKY.</p>
 </section>
 </div>
-<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, AtencIA App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
+<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, AtencIA™ App, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </main>
 
 <script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);const pref=()=>{try{return localStorage.getItem('musicEnabled')}catch{return null}};const remember=(v)=>{try{localStorage.setItem('musicEnabled',v)}catch{}};b.onclick=async()=>{if(a.paused){try{await a.play();remember('true')}catch{sync()}}else{a.pause();remember('false')}};if(pref()==='true')a.play().catch(sync);sync();</script><script>
