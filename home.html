@@ -129,6 +129,37 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 .nv-media.nv-intro-video{position:fixed;inset:0;width:100%;height:100%;height:100dvh;opacity:1;object-fit:contain;background:#000;z-index:101;pointer-events:none}
 .nv-intro-skip{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:20px;z-index:102;color:#bceaff;background:#0009;border:0;font:14px system-ui,sans-serif;padding:12px;cursor:pointer;text-decoration:underline}
 
+/* NV-011: mobile second chapter, rebuilt from the original desktop assets. */
+@media (max-width:900px) and (orientation:portrait){
+.nv-archipelago{position:relative;isolation:isolate;overflow:hidden;padding:0 14px 30px;background:radial-gradient(ellipse at 50% 8%,#163b60,#031126 44%,#020817 85%);color:#e9f5ff;text-align:center}
+.nv-archipelago-view{position:relative;margin:0 -14px;overflow:hidden}
+.nv-archipelago-view img{display:block;width:100%;height:auto;aspect-ratio:7000/3858;object-fit:contain}
+.nv-archipelago-view:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020817 0%,transparent 18%,transparent 68%,#071529 100%);pointer-events:none}
+.nv-archipelago-panel{position:relative;margin:-24px auto 0;padding:0 15px 22px;border:1px solid #b18a43;border-radius:8px 8px 18px 18px;background:linear-gradient(155deg,#091e34ed,#040d1dea);box-shadow:0 0 20px #080f1d, inset 0 0 28px #a27a3020;max-width:480px}
+.nv-archipelago-crest{display:block;width:82px;height:auto;margin:-20px auto 8px;filter:drop-shadow(0 0 10px #c9954755)}
+.nv-archipelago-kicker{margin:0 0 6px;color:#e9ce9b;font:600 12px/1.4 Georgia,serif;letter-spacing:.18em}
+.nv-archipelago h2{margin:0;color:#f0d39b;font:700 clamp(23px,6.2vw,36px)/1.18 Georgia,serif;letter-spacing:.08em;text-shadow:0 0 14px #a36e2966}
+.nv-archipelago h2 span{display:block;font-size:.76em}
+.nv-archipelago-rule{width:60%;height:1px;margin:16px auto;background:linear-gradient(90deg,transparent,#d8b16a,transparent)}
+.nv-archipelago-copy{font:14px/1.65 system-ui,sans-serif;color:#e1eaf7;margin:0 auto 12px;max-width:320px}
+.nv-archipelago-invite{margin:0 0 9px;color:#e8d4ae;font:600 13px/1.55 Georgia,serif;letter-spacing:.09em}
+.nv-archipelago-motto{margin:0;color:#f1ca82;font:700 clamp(15px,4.1vw,22px)/1.3 Georgia,serif;letter-spacing:.07em}
+.nv-archipelago h3{margin:24px 0 8px;color:#f2d59b;font:700 clamp(16px,4.5vw,24px)/1.3 Georgia,serif;letter-spacing:.12em}
+.nv-archipelago-chevron{display:block;width:14px;height:14px;margin:0 auto 17px;border-right:2px solid #dcb977;border-bottom:2px solid #dcb977;transform:rotate(45deg);animation:nv-archipelago-down 1.8s ease-in-out infinite}
+@keyframes nv-archipelago-down{50%{transform:translateY(5px) rotate(45deg);opacity:.55}}
+.nv-archipelago-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px;margin:0 auto}
+.nv-island{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-width:0;padding:3px 3px 9px;border:1px solid #b78d47;border-radius:5px;background:linear-gradient(#11273d,#040d1f);color:#f0d8a7;box-shadow:inset 0 0 0 1px #b78d4730,0 4px 12px #0006;cursor:pointer;touch-action:manipulation;transition:box-shadow .2s,border-color .2s,transform .2s}
+.nv-island img{width:100%;height:auto;aspect-ratio:162/53;object-fit:cover;display:block;margin-bottom:7px}
+.nv-island strong{font:700 clamp(12px,3.4vw,18px)/1.25 Georgia,serif;letter-spacing:.06em}
+.nv-island span{display:block;margin:3px 2px 0;color:#e1ecf7;font:11px/1.3 system-ui,sans-serif}
+.nv-island[aria-pressed=true],.nv-island:focus-visible{border-color:#ffe1a0;box-shadow:0 0 16px #e8b95ca0,inset 0 0 12px #cc9b3744}
+.nv-island:active{transform:scale(.97)}
+.nv-archipelago-status{min-height:1.5em;margin:13px 0 0;font:12px/1.5 system-ui,sans-serif;color:#e4c991}
+.nv-archipelago-reveal{animation:nv-archipelago-dissolve .8s ease-out both}
+@keyframes nv-archipelago-dissolve{from{opacity:.18;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.nv-archipelago-reveal,.nv-archipelago-chevron{animation:none}.nv-island{transition:none}}
+}
+
 </style></head><body><video id="music" class="nv-media" playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -169,6 +200,26 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <p class="nv-tagline">THERE’S A WORLD BEYOND THE SKY.</p>
 </section>
 </div>
+<section class="nv-archipelago" id="nvArchipelago" aria-labelledby="nvArchipelagoTitle">
+<div class="nv-archipelago-view"><img src="images/asterios-mobile/archipelago.webp" alt="The Asterios Archipelago" width="1800" height="992" loading="lazy" decoding="async"></div>
+<div class="nv-archipelago-panel" data-nv-reveal>
+<img class="nv-archipelago-crest" src="images/asterios-mobile/crest.webp" alt="" width="300" height="313" loading="lazy" decoding="async">
+<p class="nv-archipelago-kicker">WELCOME TO THE</p>
+<h2 id="nvArchipelagoTitle">ASTERIOS <span>ARCHIPELAGO</span></h2>
+<div class="nv-archipelago-rule" aria-hidden="true"></div>
+<p class="nv-archipelago-copy">A place where the impossible and the possible coexist.<br>Everything began with a celestial event…<br>one that would change humanity forever.</p>
+<div class="nv-archipelago-rule" aria-hidden="true"></div>
+<p class="nv-archipelago-invite">TAKE MY HAND.<br>DON’T BE AFRAID…</p>
+<p class="nv-archipelago-motto">THERE’S A WORLD<br>BEYOND THE SKY</p>
+</div>
+<h3 data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><span class="nv-archipelago-chevron" aria-hidden="true"></span>
+<div class="nv-archipelago-grid" data-nv-reveal>
+<button class="nv-island" type="button" data-nv-island="asterios" aria-pressed="false"><img src="images/asterios-mobile/asterios.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ASTERIOS</strong><span>Where it all began</span></button>
+<button class="nv-island" type="button" data-nv-island="anthera" aria-pressed="false"><img src="images/asterios-mobile/anthera.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ANTHERA</strong><span>Where life evolved differently</span></button>
+<button class="nv-island" type="button" data-nv-island="aherion" aria-pressed="false"><img src="images/asterios-mobile/aherion.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AHERION</strong><span>Where time obeys no rules</span></button>
+<button class="nv-island" type="button" data-nv-island="aqualith" aria-pressed="false"><img src="images/asterios-mobile/aqualith.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AQUALITH</strong><span>Where the abyss remembers</span></button>
+</div><p class="nv-archipelago-status" id="nvArchipelagoStatus" role="status" aria-live="polite"></p>
+</section>
 <footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, AtencIA™ App, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </main>
 
@@ -264,6 +315,18 @@ document.getElementById('nvHome').addEventListener('click',()=>{effect();closeDr
 effectsBtn.addEventListener('click',()=>{effects=!effects;save('nvEffectsEnabled',String(effects));syncEffects();if(effects)effect()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeDrawer(true)});
 document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))closeDrawer()});
+const nvIslands=[...root.querySelectorAll('[data-nv-island]')],nvIslandStatus=document.getElementById('nvArchipelagoStatus');
+nvIslands.forEach(button=>button.addEventListener('click',()=>{
+ const selected=button.getAttribute('aria-pressed')==='true';
+ nvIslands.forEach(item=>item.setAttribute('aria-pressed','false'));
+ if(!selected){button.setAttribute('aria-pressed','true');nvIslandStatus.textContent=button.querySelector('strong').textContent+' — '+button.querySelector('span').textContent}
+ else nvIslandStatus.textContent='';
+ effect('open');
+}));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('nv-archipelago-reveal');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+ root.querySelectorAll('[data-nv-reveal]').forEach(el=>revealObserver.observe(el));
+}
 syncMobile();syncEffects();
 })();
 </script></body></html>
