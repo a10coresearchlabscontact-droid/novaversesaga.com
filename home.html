@@ -86,17 +86,17 @@ body{display:block;color:#edfaff}
   .nv-mobile{background:#020817}
   .nv-first-screen{
     display:grid;grid-template-rows:minmax(0,1fr) auto;
-    height:100vh;height:100svh;min-height:540px;
+    height:auto;min-height:100vh;min-height:max(540px,100svh);
     padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
     position:relative;isolation:isolate;
     background:#020817;
   }
-  .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
-  /* NV-002: preserve the approved 2:3 artwork in full, including the Astérios Institute; controls stay independent. */
-  .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#0c203a,#020817 75%)}
-  .nv-hero picture:before{content:none}
-  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 50%}
-  .nv-hero:after{background:linear-gradient(0deg,#020817 0%,transparent 7%);animation:none}
+  .nv-hero{aspect-ratio:auto;min-height:calc(min(100vw,650px) * 1.5);overflow:visible;background:none}
+  /* NV-003: full-width 2:3 artwork without stretching or clipping. Allow extra vertical scrolling on shorter phones rather than shrinking the artwork. */
+  .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#020817;isolation:isolate}
+  .nv-hero picture:before{content:"";position:absolute;inset:-5%;background:url('images/novaverse-mobile-master-v2.webp') center/cover no-repeat;filter:blur(12px) brightness(.65);z-index:0;pointer-events:none}
+  .nv-art{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 50%}
+  .nv-hero:after{z-index:2;background:linear-gradient(0deg,#020817 0%,transparent 5%);animation:none}
   .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
   .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
   .nv-grid{gap:4px}
