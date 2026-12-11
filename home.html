@@ -6,11 +6,11 @@
 <meta property="og:title" content="NovaVerse Saga — There's a world beyond the sky">
 <meta property="og:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
 <meta property="og:url" content="https://novaversesaga.com/home.html">
-<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v2.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NovaVerse Saga">
 <meta name="twitter:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
-<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master.webp">
+<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v2.webp">
 
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020917}body{display:grid;place-items:center;font-family:Georgia,serif;color:white}.stage{position:relative;width:min(100vw,calc(100dvh * 7000 / 3858));aspect-ratio:7000/3858;background:url('images/home-master-background.png') center/contain no-repeat;container-type:inline-size}.menu{position:absolute;top:25%;left:13.25%;width:73.5%;height:3.9%;display:grid;grid-template-columns:.75fr .78fr .98fr 1.15fr .78fr 1.05fr 1.35fr 1.12fr 1.08fr;align-items:center;text-align:center;font-size:1cqw;font-weight:bold;line-height:1.05;text-shadow:0 0 5px white,0 0 10px #50d2ff}.soon{position:absolute;left:50%;bottom:12.5%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(12px,2.3cqw,38px);font-weight:bold;letter-spacing:.22em;color:#e5faff;text-shadow:0 0 8px #00cfff,0 0 20px #007bff;background:radial-gradient(ellipse,#071a36dd,transparent 75%);padding:.25em 1em}.music{position:absolute;right:6.2%;bottom:6.4%;border:1px solid #5fdcff;border-radius:999px;background:#061b38;color:white;font:bold clamp(8px,.85cqw,13px) Georgia;padding:.65em 1.2em;box-shadow:0 0 10px #5fdcff88;cursor:pointer}
@@ -56,8 +56,8 @@ body{display:block;color:#edfaff}
 /* Art-directed mobile composition: use the original approved portrait,
    not the flattened reference poster, so every control stays interactive. */
 @media (max-width:900px) and (orientation:portrait){
-.nv-mobile{max-width:650px;background:#020817 url('images/novaverse-mobile-master.webp') center bottom/100% auto no-repeat}
-.nv-hero{aspect-ratio:864/1390;background:#020817;overflow:hidden}
+.nv-mobile{max-width:650px;background:#020817 url('images/novaverse-mobile-master-v2.webp') center bottom/100% auto no-repeat}
+.nv-hero{aspect-ratio:1024/1536;background:#020817;overflow:hidden}
 .nv-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
 .nv-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 19% 29%,#36b7ff25,transparent 21%),linear-gradient(0deg,#020817 0%,transparent 12%);animation:nv-atmosphere 7s ease-in-out infinite}
 @keyframes nv-atmosphere{50%{opacity:.45}}
@@ -92,10 +92,10 @@ body{display:block;color:#edfaff}
     background:#020817;
   }
   .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
-  /* Full-bleed artwork, original aspect ratio. Crop excess cosmic background, favoring the title and characters. */
-  .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#020817}
+  /* NV-002: preserve the approved 2:3 artwork in full, including the Astérios Institute; controls stay independent. */
+  .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#0c203a,#020817 75%)}
   .nv-hero picture:before{content:none}
-  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 18%}
+  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 50%}
   .nv-hero:after{background:linear-gradient(0deg,#020817 0%,transparent 7%);animation:none}
   .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
   .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
@@ -108,13 +108,13 @@ body{display:block;color:#edfaff}
 }
 
 </style></head><body><main class="stage" aria-label="NovaVerse illustrated universe">
-<div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>NOVAVERSE<br>APP</span><span>MORE TO<br>COME...</span></div>
+<div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>ATENCIA<br>APP</span><span>MORE TO<br>COME...</span></div>
 <div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="none" src="audio/novaverse-anthem.mp3"></audio></main>
 
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
 <div class="nv-first-screen">
 <div class="nv-hero">
-<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="864" height="1536" fetchpriority="high"></picture>
+<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master-v2.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="1024" height="1536" fetchpriority="high"></picture>
 <div class="nv-top">
 <button type="button" class="nv-icon" id="nvMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="nvDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button type="button" class="nv-icon" id="nvMusic" aria-label="Turn music on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path id="nvMuteLine" d="M3 3l18 18"/></svg></button>
@@ -125,10 +125,10 @@ body{display:block;color:#edfaff}
 <button type="button" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
 <button type="button" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
 <button type="button" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
-<button type="button" data-nv-label="Music" data-nv-message="The NovaVerse music collection is coming soon.">MUSIC</button>
+<button type="button" data-nv-label="Soundtrack" data-nv-message="The NovaVerse original soundtrack is coming soon.">SOUNDTRACK</button>
 <button type="button" data-nv-label="Games &amp; Trivia" data-nv-message="Games and challenges are coming soon.">GAMES &amp; TRIVIA</button>
 <button type="button" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button>
-<button type="button" data-nv-label="NovaVerse App" data-nv-message="The app is coming soon.">NOVAVERSE APP</button>
+<button type="button" data-nv-label="AtencIA App" data-nv-message="The AtencIA App is coming soon.">ATENCIA APP</button>
 <button type="button" data-nv-label="More" data-nv-message="More discoveries await.">MORE TO COME…</button>
 <button type="button" id="nvEffects" aria-pressed="true">SOUND EFFECTS: ON</button>
 </nav>
@@ -138,14 +138,14 @@ body{display:block;color:#edfaff}
 <nav class="nv-grid" aria-label="Upcoming experiences"><button type="button" class="nv-tile" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
 <button type="button" class="nv-tile" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
 <button type="button" class="nv-tile" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
-<button type="button" class="nv-tile" data-nv-label="Music" data-nv-message="The NovaVerse music collection is coming soon.">MUSIC</button>
+<button type="button" class="nv-tile" data-nv-label="Soundtrack" data-nv-message="The NovaVerse original soundtrack is coming soon.">SOUNDTRACK</button>
 <button type="button" class="nv-tile" data-nv-label="Games &amp; Trivia" data-nv-message="Games and challenges are coming soon.">GAMES &amp; TRIVIA</button>
 <button type="button" class="nv-tile" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button></nav>
 <p class="nv-feedback" id="nvFeedback" role="status" aria-live="polite">The adventure is just beginning.</p>
 <p class="nv-tagline">THERE’S A WORLD BEYOND THE SKY.</p>
 </section>
 </div>
-<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, NovaVerse App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
+<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, AtencIA App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </main>
 
 <script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);const pref=()=>{try{return localStorage.getItem('musicEnabled')}catch{return null}};const remember=(v)=>{try{localStorage.setItem('musicEnabled',v)}catch{}};b.onclick=async()=>{if(a.paused){try{await a.play();remember('true')}catch{sync()}}else{a.pause();remember('false')}};if(pref()==='true')a.play().catch(sync);sync();</script><script>
