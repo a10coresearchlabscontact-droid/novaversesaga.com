@@ -163,6 +163,44 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 @media(prefers-reduced-motion:reduce){.nv-archipelago.nv-scroll-active [data-nv-reveal]{opacity:1;filter:none;transform:none;pointer-events:auto}.nv-archipelago.nv-scroll-active .nv-archipelago-chevron{opacity:1;animation:none}.nv-island{transition:none}}
 }
 
+
+/* NV-013 — Literary Saga: mobile only. */
+@media (max-width:900px) and (orientation:portrait){
+.nv-literary{--book-glow:#b27c36;position:relative;isolation:isolate;text-align:center;overflow:hidden;padding:40px 0 36px;background:radial-gradient(ellipse at 50% 37%,color-mix(in srgb,var(--book-glow) 34%,#020817),#020817 70%);color:#f3eddf;scroll-margin-top:12px}
+.nv-literary:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#020817,transparent 18%,transparent 78%,#020817);pointer-events:none}
+.nv-lit-head,.nv-lit-info{padding:0 22px;max-width:520px;margin:auto}
+.nv-lit-kicker{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;color:#d5bc87;margin:0 0 8px}
+.nv-literary h2{font:700 clamp(27px,8vw,43px)/1.14 Georgia,serif;letter-spacing:.08em;margin:0;color:#e6efff;text-shadow:0 0 20px var(--book-glow)}
+.nv-lit-sub{font:14px/1.5 Georgia,serif;margin:10px 0 16px;color:#e2d6bb}
+.nv-lit-lang{display:inline-flex;border:1px solid #cbb17b55;border-radius:22px;padding:2px;margin:0 0 12px}
+.nv-lit-lang button{border:0;background:transparent;color:#d7deec;font:600 11px system-ui;padding:8px 16px;border-radius:20px;cursor:pointer}
+.nv-lit-lang button[aria-pressed=true]{background:#d7bd83;color:#091122}
+.nv-lit-deck{position:relative;height:clamp(245px,82vw,380px);max-width:530px;margin:0 auto;perspective:900px;touch-action:pan-y;overflow:hidden}
+.nv-lit-cover{position:absolute;top:5%;left:50%;height:90%;width:auto;aspect-ratio:2/3;padding:0;border:1px solid #b99d65;border-radius:3px;background:#020817;box-shadow:0 12px 25px #000b;transform:translateX(-50%) scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility .4s;cursor:pointer}
+.nv-lit-cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:2px}
+.nv-lit-cover[data-pos="0"]{visibility:visible;opacity:1;transform:translateX(-50%);z-index:3;pointer-events:auto;box-shadow:0 0 22px var(--book-glow),0 15px 30px #000c}
+.nv-lit-cover[data-pos="-1"]{visibility:visible;opacity:.48;transform:translateX(-125%) rotateY(27deg) scale(.78);z-index:2;pointer-events:auto}
+.nv-lit-cover[data-pos="1"]{visibility:visible;opacity:.48;transform:translateX(25%) rotateY(-27deg) scale(.78);z-index:2;pointer-events:auto}
+.nv-lit-nav{display:flex;align-items:center;justify-content:center;gap:15px;margin:0 0 14px}
+.nv-lit-arrow,.nv-lit-cta{color:#f0dbac;border:1px solid #bfa56a;background:#07162b;padding:10px 16px;border-radius:5px;cursor:pointer}
+.nv-lit-arrow{font:23px/1 Georgia;min-width:44px;min-height:44px}
+.nv-lit-dots{display:flex;align-items:center}
+.nv-lit-dots button{border:0;background:transparent;width:26px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer}
+.nv-lit-dots button:after{content:"";width:6px;height:6px;border-radius:50%;background:#647184}
+.nv-lit-dots button[aria-current=true]:after{width:10px;height:10px;background:#f5d799;box-shadow:0 0 9px var(--book-glow)}
+.nv-lit-number{font:600 11px system-ui;letter-spacing:.2em;color:#dcc58f;margin:0 0 6px}
+.nv-lit-info h3{font:700 clamp(19px,5.8vw,28px)/1.2 Georgia,serif;margin:0 0 8px;min-height:2.4em;display:grid;place-items:center}
+.nv-lit-hook{font:italic 16px/1.45 Georgia,serif;color:#e7d4ac;margin:0 0 18px;min-height:3em}
+.nv-lit-cta{font:600 11px system-ui;letter-spacing:.14em;min-height:44px}
+.nv-lit-copy{font:14px/1.65 system-ui;color:#e3ebf8;margin:16px 0 0;padding:15px;border:1px solid #c7ab7655;background:#061122c9;border-radius:8px}
+.nv-lit-swipe{font:10px system-ui;letter-spacing:.17em;color:#b1bdcb;margin:15px 0 0}
+.nv-lit-close{font:italic 13px Georgia;color:#dbc79f;margin:27px 16px 0}
+.nv-literary button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nv-literary.nv-scroll-active [data-lit-reveal]{opacity:var(--nv-lit-opacity,1);filter:blur(var(--nv-lit-blur,0px));transform:translateY(var(--nv-lit-y,0px))}
+.nv-literary [data-lit-reveal]:focus-within{opacity:1!important;filter:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.nv-lit-cover{transition:none}.nv-literary.nv-scroll-active [data-lit-reveal]{opacity:1;filter:none;transform:none}}
+}
+
 </style></head><body><video id="music" class="nv-media" playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -180,7 +218,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <nav id="nvDrawer" class="nv-drawer" aria-label="NovaVerse navigation" hidden>
 <h2>EXPLORE NOVAVERSE</h2>
 <button type="button" id="nvHome">HOME</button>
-<button type="button" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
+<button type="button" data-nv-books>BOOKS</button>
 <button type="button" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
 <button type="button" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
 <button type="button" data-nv-label="Soundtrack" data-nv-message="The NovaVerse original soundtrack is coming soon.">SOUNDTRACK</button>
@@ -193,7 +231,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 </div>
 <section class="nv-content" aria-label="Coming soon">
 <h1 class="nv-soon">COMING SOON</h1>
-<nav class="nv-grid" aria-label="Upcoming experiences"><button type="button" class="nv-tile" data-nv-label="Books" data-nv-message="Stories are on the way.">BOOKS</button>
+<nav class="nv-grid" aria-label="Upcoming experiences"><button type="button" class="nv-tile" data-nv-books>BOOKS</button>
 <button type="button" class="nv-tile" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
 <button type="button" class="nv-tile" data-nv-label="Universe" data-nv-message="Explore the universe soon.">UNIVERSE</button>
 <button type="button" class="nv-tile" data-nv-label="Soundtrack" data-nv-message="The NovaVerse original soundtrack is coming soon.">SOUNDTRACK</button>
@@ -223,6 +261,37 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <button class="nv-island" type="button" data-nv-island="aqualith" aria-pressed="false"><img src="images/asterios-mobile/aqualith.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AQUALITH</strong><span>Where the abyss remembers</span></button>
 </div><p class="nv-archipelago-status" id="nvArchipelagoStatus" role="status" aria-live="polite"></p>
 </section>
+
+<section class="nv-literary" id="nvLiterary" aria-labelledby="nvLitTitle">
+<div class="nv-lit-head" data-lit-reveal>
+<p class="nv-lit-kicker" id="nvLitKicker">THE LITERARY SAGA</p>
+<h2 id="nvLitTitle">NOVAVERSE™</h2>
+<p class="nv-lit-sub" id="nvLitSub">Six books. One extraordinary universe.</p>
+<div class="nv-lit-lang" role="group" aria-label="Book presentation language"><button type="button" data-lit-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lit-lang="es" aria-pressed="false" lang="es">ES</button></div>
+</div>
+<div class="nv-lit-gallery" data-lit-reveal>
+<div class="nv-lit-deck" id="nvLitDeck" role="group" aria-label="Book covers">
+<button type="button" class="nv-lit-cover" data-lit-index="0" data-pos="0" aria-label="Book 1" tabindex="0"><img src="images/literary-saga/book-1.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+<button type="button" class="nv-lit-cover" data-lit-index="1" data-pos="1" aria-label="Book 2" tabindex="0"><img src="images/literary-saga/book-2.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+<button type="button" class="nv-lit-cover" data-lit-index="2" data-pos="9" aria-label="Book 3" tabindex="-1"><img src="images/literary-saga/book-3.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+<button type="button" class="nv-lit-cover" data-lit-index="3" data-pos="9" aria-label="Book 4" tabindex="-1"><img src="images/literary-saga/book-4.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+<button type="button" class="nv-lit-cover" data-lit-index="4" data-pos="9" aria-label="Book 5" tabindex="-1"><img src="images/literary-saga/book-5.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+<button type="button" class="nv-lit-cover" data-lit-index="5" data-pos="9" aria-label="Book 6" tabindex="-1"><img src="images/literary-saga/book-6.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></button>
+
+</div>
+<div class="nv-lit-nav"><button class="nv-lit-arrow" id="nvLitPrev" type="button" aria-label="Previous book">‹</button><div class="nv-lit-dots" id="nvLitDots" role="group" aria-label="Select a book">
+<button type="button" data-lit-dot="0" aria-label="Book 1" aria-current="true"></button><button type="button" data-lit-dot="1" aria-label="Book 2" aria-current="false"></button><button type="button" data-lit-dot="2" aria-label="Book 3" aria-current="false"></button><button type="button" data-lit-dot="3" aria-label="Book 4" aria-current="false"></button><button type="button" data-lit-dot="4" aria-label="Book 5" aria-current="false"></button><button type="button" data-lit-dot="5" aria-label="Book 6" aria-current="false"></button>
+</div><button class="nv-lit-arrow" id="nvLitNext" type="button" aria-label="Next book">›</button></div>
+</div>
+<div class="nv-lit-info" data-lit-reveal>
+<div aria-live="polite" aria-atomic="true"><p class="nv-lit-number" id="nvLitNumber">BOOK I / VI</p><h3 id="nvLitName">THE N.O.V.A. PROJECT</h3><p class="nv-lit-hook" id="nvLitHook">She was born human. Rebuilt as a weapon. Destined to become something greater.</p></div>
+<button class="nv-lit-cta" type="button" id="nvLitCta" aria-expanded="false" aria-controls="nvLitCopy">DISCOVER THE STORY</button>
+<p class="nv-lit-copy" id="nvLitCopy" hidden></p>
+<p class="nv-lit-swipe" id="nvLitSwipe">SWIPE TO EXPLORE</p>
+</div>
+<p class="nv-lit-close" id="nvLitClose" data-lit-reveal>Every story is a doorway. Which one will you open?</p>
+</section>
+
 <footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, AtencIA™ App, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </main>
 
@@ -379,6 +448,51 @@ nvMotion.addEventListener?.('change',nvRequestArchipelago);
 nvPortrait.addEventListener?.('change',nvRequestArchipelago);
 window.addEventListener('pageshow',nvRequestArchipelago);
 nvRequestArchipelago();
+
+// NV-013 literary gallery; uses existing music and effects controls.
+const lit=document.getElementById('nvLiterary'),litDeck=document.getElementById('nvLitDeck');
+const litBooks=[
+{glow:'#b27c36',en:['The N.O.V.A. Project','She was born human. Rebuilt as a weapon. Destined to become something greater.','2077. Two scientists seek to save their daughter through consciousness transfer. A regime sees the same discovery as a path to absolute power. When Nova awakens in a body designed for war, she must discover who she is — and what it means to be human.'],es:['El Proyecto N.O.V.A.','Nació humana. Fue reconstruida como un arma. Está destinada a convertirse en algo más.','2077. Dos científicos buscan salvar a su hija mediante la transferencia de conciencia. Un régimen ve en ese descubrimiento la posibilidad de alcanzar el poder absoluto. Cuando Nova despierta en un cuerpo diseñado para la guerra, deberá descubrir quién es y qué significa ser humana.']},
+{glow:'#3469c6',en:['W.A.R. — The Beginning','Not every victory makes you a hero.','On the Astérios Archipelago, extraordinary students enter a competition that tests their intelligence, courage and values. As the stakes rise, Nova and her friends confront a question no rulebook can answer: what matters more, victory or a life?'],es:['W.A.R. — El Comienzo','No toda victoria te convierte en héroe.','En el archipiélago Astérios, estudiantes extraordinarios participan en una contienda que pone a prueba su inteligencia, valor y principios. Nova y sus amigos deberán afrontar una pregunta que ningún reglamento puede responder: ¿qué importa más, la victoria o una vida?']},
+{glow:'#8c773f',en:['C-Squad Reborn','Death was supposed to be the end. For them, it was only the beginning.','At the Astérios Institute, a scientific revolution challenges the boundaries of life. The C-Squad must navigate extraordinary possibilities, college rivalries and the dangers of a technology capable of transforming humanity.'],es:['El Renacer del C-Squad','La muerte debía ser el final. Para ellos, fue apenas el comienzo.','En el Instituto Astérios, una revolución científica desafía los límites de la vida. El C-Squad deberá navegar posibilidades extraordinarias, rivalidades universitarias y los peligros de una tecnología capaz de transformar a la humanidad.']},
+{glow:'#385e87',en:['Final Fall','How far can hatred go before it consumes everything?','The rivalry between C-Squad and ASPID escalates as loss and vengeance reshape the conflict. Nova must confront a threat that challenges her deepest conviction: protecting life, even when faced with an enemy.'],es:['Caída Final','¿Hasta dónde puede llegar el odio antes de consumirlo todo?','La rivalidad entre el C-Squad y ASPID se intensifica mientras la pérdida y la venganza transforman el conflicto. Nova deberá afrontar una amenaza que desafía su convicción más profunda: proteger la vida, incluso frente a un enemigo.']},
+{glow:'#a62b30',en:['Dominion: Rise of Thanatos','He wanted recognition. Now he demands obedience.','A young man desperate to be taken seriously discovers a path to extraordinary power. As Thanatos rises and technology becomes an instrument of control, the struggle for freedom takes on an even darker dimension.'],es:['Dominion: El Ascenso de Thanatos','Quería reconocimiento. Ahora exige obediencia.','Un joven desesperado por ser tomado en serio descubre un camino hacia un poder extraordinario. Mientras Thanatos asciende y la tecnología se convierte en instrumento de control, la lucha por la libertad adquiere una dimensión aún más oscura.']},
+{glow:'#179ab5',en:['Legatum','What if saving the future meant losing your time with the one you love?','Five encrypted envelopes. Five missions through time. Nova is called to protect humanity’s future, but each journey takes something she cannot recover: time with Aurel. How much would you sacrifice to save tomorrow?'],es:['Legatum','¿Y si salvar el futuro significara perder el tiempo junto a quien amas?','Cinco sobres encriptados. Cinco misiones a través del tiempo. Nova es convocada para proteger el futuro de la humanidad, pero cada viaje le arrebata algo que no puede recuperar: tiempo junto a Aurel. ¿Cuánto sacrificarías para salvar el mañana?']}
+];
+const litCovers=[...lit.querySelectorAll('[data-lit-index]')],litDots=[...lit.querySelectorAll('[data-lit-dot]')],litLangs=[...lit.querySelectorAll('[data-lit-lang]')],litCta=document.getElementById('nvLitCta'),litCopy=document.getElementById('nvLitCopy'),litRoman=['I','II','III','IV','V','VI'];
+let litIndex=0,litLang=read('nvLiteraryLang','en')==='es'?'es':'en',litOpen=false;
+const litText=(id,value)=>document.getElementById(id).textContent=value;
+function litRender(){
+ const es=litLang==='es',book=litBooks[litIndex],copy=book[litLang];
+ lit.lang=litLang;lit.style.setProperty('--book-glow',book.glow);
+ litCovers.forEach((b,i)=>{let pos=(i-litIndex+6)%6;if(pos>3)pos-=6;b.dataset.pos=String(pos);b.tabIndex=Math.abs(pos)<=1?0:-1;b.setAttribute('aria-hidden',String(Math.abs(pos)>1));b.setAttribute('aria-label',litBooks[i][litLang][0]+(i===litIndex?(es?' — descubrir la historia':' — discover the story'):''))});
+ litDots.forEach((b,i)=>{b.setAttribute('aria-current',String(i===litIndex));b.setAttribute('aria-label',(es?'Libro ':'Book ')+litRoman[i])});
+ litLangs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.litLang===litLang)));
+ litText('nvLitKicker',es?'LA SAGA LITERARIA':'THE LITERARY SAGA');litText('nvLitSub',es?'Seis libros. Un universo extraordinario.':'Six books. One extraordinary universe.');
+ litText('nvLitNumber',(es?'LIBRO ':'BOOK ')+litRoman[litIndex]+' / VI');litText('nvLitName',copy[0]);litText('nvLitHook',copy[1]);litText('nvLitCopy',copy[2]);
+ litCta.textContent=litOpen?(es?'CERRAR HISTORIA':'CLOSE STORY'):(es?'DESCUBRE LA HISTORIA':'DISCOVER THE STORY');litCta.setAttribute('aria-expanded',String(litOpen));litCopy.hidden=!litOpen;
+ litText('nvLitSwipe',es?'DESLIZA PARA EXPLORAR':'SWIPE TO EXPLORE');litText('nvLitClose',es?'Cada historia es una puerta. ¿Cuál abrirás?':'Every story is a doorway. Which one will you open?');
+ document.getElementById('nvLitPrev').setAttribute('aria-label',es?'Libro anterior':'Previous book');document.getElementById('nvLitNext').setAttribute('aria-label',es?'Libro siguiente':'Next book');
+}
+function litSelect(i,sound=true){i=(i+6)%6;if(i===litIndex)return;litIndex=i;litOpen=false;litRender();if(sound)effect()}
+function litToggle(){litOpen=!litOpen;litRender();effect('open')}
+document.getElementById('nvLitPrev').addEventListener('click',()=>litSelect(litIndex-1));
+document.getElementById('nvLitNext').addEventListener('click',()=>litSelect(litIndex+1));
+litDots.forEach(b=>b.addEventListener('click',()=>litSelect(+b.dataset.litDot)));
+litLangs.forEach(b=>b.addEventListener('click',()=>{litLang=b.dataset.litLang;save('nvLiteraryLang',litLang);litRender();effect()}));
+litCta.addEventListener('click',litToggle);
+let litTouch=null,litSwipedAt=0;
+litDeck.addEventListener('pointerdown',e=>{if(e.isPrimary)litTouch={x:e.clientX,y:e.clientY,id:e.pointerId}});
+litDeck.addEventListener('pointerup',e=>{if(!litTouch||e.pointerId!==litTouch.id)return;const dx=e.clientX-litTouch.x,dy=e.clientY-litTouch.y;litTouch=null;if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.3){litSwipedAt=performance.now();litSelect(litIndex+(dx<0?1:-1))}});
+litDeck.addEventListener('pointercancel',()=>litTouch=null);
+litCovers.forEach(b=>b.addEventListener('click',()=>{if(performance.now()-litSwipedAt<300)return;const i=+b.dataset.litIndex;if(i===litIndex)litToggle();else litSelect(i)}));
+litDeck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();litSelect(litIndex+(e.key==='ArrowRight'?1:-1));litCovers[litIndex].focus()}});
+root.querySelectorAll('[data-nv-books]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();lit.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});document.getElementById('nvLitTitle').setAttribute('tabindex','-1');document.getElementById('nvLitTitle').focus({preventScroll:true})}));
+const litLayers=[...lit.querySelectorAll('[data-lit-reveal]')];let litFrame=0;
+function litReveal(){litFrame=0;if(nvMotion.matches||!nvPortrait.matches){lit.classList.remove('nv-scroll-active');return}const vh=window.visualViewport?.height||innerHeight,vt=window.visualViewport?.offsetTop||0,top=lit.getBoundingClientRect().top-vt,remaining=Math.max(0,document.documentElement.scrollHeight-(scrollY+vt+vh));litLayers.forEach(el=>{const o=nvScrollPhase(top+el.offsetTop,vh,remaining);el.style.setProperty('--nv-lit-opacity',o.toFixed(4));el.style.setProperty('--nv-lit-blur',((1-o)*7).toFixed(2)+'px');el.style.setProperty('--nv-lit-y',((1-o)*24).toFixed(2)+'px')});lit.classList.add('nv-scroll-active')}
+function litRequest(){if(!litFrame)litFrame=requestAnimationFrame(litReveal)}
+['scroll','resize','pageshow'].forEach(e=>window.addEventListener(e,litRequest,{passive:true}));window.visualViewport?.addEventListener('resize',litRequest,{passive:true});nvMotion.addEventListener?.('change',litRequest);nvPortrait.addEventListener?.('change',litRequest);litRender();litRequest();
+
 syncMobile();syncEffects();
 })();
 </script></body></html>
