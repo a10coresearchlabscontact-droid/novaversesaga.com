@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title><meta name="novaverse-build" content="NV-015">
 <meta name="description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
 <link rel="canonical" href="https://novaversesaga.com/home.html">
 <meta property="og:type" content="website">
@@ -348,7 +348,7 @@ function nvShowHome(){
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
  nvWanted=true;nvRememberMusic('true');nvSyncMusic();
- try{history.replaceState(history.state,'',location.pathname)}catch{}window.scrollTo(0,0);
+ try{history.replaceState(history.state,'',location.pathname+'?v=015')}catch{}window.scrollTo(0,0);
 }
 function nvFallback(){
  if(nvIntroPhase==='home')return;
@@ -488,7 +488,7 @@ const litText=(id,value)=>document.getElementById(id).textContent=value;
 function litRender(){
  const es=litLang==='es',book=litBooks[litIndex],copy=book[litLang];
  lit.lang=litLang;lit.style.setProperty('--book-glow',book.glow);
- litCovers.forEach((b,i)=>{let pos=(i-litIndex+6)%6;if(pos>3)pos-=6;b.dataset.pos=String(pos);const img=b.querySelector('img'),src='images/literary-saga/'+litLang+'/book-'+(i+1)+'.jpg';if(img.getAttribute('src')!==src)img.src=src;b.tabIndex=Math.abs(pos)<=1?0:-1;b.setAttribute('aria-hidden',String(Math.abs(pos)>1));b.setAttribute('aria-label',litBooks[i][litLang][0]+(i===litIndex?(es?' — descubrir la historia':' — discover the story'):''))});
+ litCovers.forEach((b,i)=>{let pos=(i-litIndex+6)%6;if(pos>3)pos-=6;b.dataset.pos=String(pos);const img=b.querySelector('img'),src='images/literary-saga/'+litLang+'/book-'+(i+1)+'.jpg?v=015';if(img.getAttribute('src')!==src)img.src=src;b.tabIndex=Math.abs(pos)<=1?0:-1;b.setAttribute('aria-hidden',String(Math.abs(pos)>1));b.setAttribute('aria-label',litBooks[i][litLang][0]+(i===litIndex?(es?' — descubrir la historia':' — discover the story'):''))});
  litDots.forEach((b,i)=>{b.setAttribute('aria-current',String(i===litIndex));b.setAttribute('aria-label',(es?'Libro ':'Book ')+litRoman[i])});
  litLangs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.litLang===litLang)));
  litText('nvLitKicker',es?'LA SAGA LITERARIA':'THE LITERARY SAGA');litText('nvLitSub',es?'Seis libros. Un universo extraordinario.':'Six books. One extraordinary universe.');
@@ -498,7 +498,7 @@ function litRender(){
  document.getElementById('nvLitPrev').setAttribute('aria-label',es?'Libro anterior':'Previous book');document.getElementById('nvLitNext').setAttribute('aria-label',es?'Libro siguiente':'Next book');
 }
 function litSelect(i,sound=true){i=(i+6)%6;if(i===litIndex)return;litIndex=i;litOpen=false;litRender();if(sound)effect()}
-function litToggle(){const es=litLang==='es',copy=litBooks[litIndex][litLang];litDialog.lang=litLang;litDialog.style.setProperty('--book-glow',litBooks[litIndex].glow);litText('nvLitDetailNumber',(es?'LIBRO ':'BOOK ')+litRoman[litIndex]);litText('nvLitDetailName',copy[0]);litText('nvLitDetailHook',copy[1]);litText('nvLitDetailCopy',copy[2]);litText('nvLitBack',es?'← VOLVER A LA SAGA':'← BACK TO THE SAGA');const img=document.getElementById('nvLitDetailCover');img.src='images/literary-saga/'+litLang+'/book-'+(litIndex+1)+'.jpg';img.alt=copy[0];litBuy.hidden=!(litIndex===0&&litAmazon);if(!litBuy.hidden){litBuy.href=litAmazon;litBuy.textContent=es?'COMPRAR EN AMAZON (EDICIÓN EN INGLÉS)':'BUY ON AMAZON'}if(!litDialog.open){litDialog.showModal();litCta.setAttribute('aria-expanded','true');litDialog.scrollTop=0}effect('open')}
+function litToggle(){const es=litLang==='es',copy=litBooks[litIndex][litLang];litDialog.lang=litLang;litDialog.style.setProperty('--book-glow',litBooks[litIndex].glow);litText('nvLitDetailNumber',(es?'LIBRO ':'BOOK ')+litRoman[litIndex]);litText('nvLitDetailName',copy[0]);litText('nvLitDetailHook',copy[1]);litText('nvLitDetailCopy',copy[2]);litText('nvLitBack',es?'← VOLVER A LA SAGA':'← BACK TO THE SAGA');const img=document.getElementById('nvLitDetailCover');img.src='images/literary-saga/'+litLang+'/book-'+(litIndex+1)+'.jpg?v=015';img.alt=copy[0];litBuy.hidden=!(litIndex===0&&litAmazon);if(!litBuy.hidden){litBuy.href=litAmazon;litBuy.textContent=es?'COMPRAR EN AMAZON (EDICIÓN EN INGLÉS)':'BUY ON AMAZON'}if(!litDialog.open){litDialog.showModal();litCta.setAttribute('aria-expanded','true');litDialog.scrollTop=0}effect('open')}
 document.getElementById('nvLitBack').addEventListener('click',()=>{effect();litDialog.close()});litDialog.addEventListener('close',()=>{litCta.setAttribute('aria-expanded','false')});
 
 document.getElementById('nvLitPrev').addEventListener('click',()=>litSelect(litIndex-1));
