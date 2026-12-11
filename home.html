@@ -89,12 +89,13 @@ body{display:block;color:#edfaff}
     height:100vh;height:100svh;min-height:540px;
     padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
     position:relative;isolation:isolate;
-    background:radial-gradient(ellipse at 50% 45%,#14254d,#020817 75%);
+    background:#020817;
   }
   .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
-  .nv-hero picture{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at center,#132c51,#020817 78%)}
-  .nv-hero picture:before{content:"";position:absolute;inset:-16px;background:url('images/novaverse-mobile-master.webp') center/cover no-repeat;filter:blur(22px);opacity:.23}
-  .nv-art{object-fit:contain;object-position:center center}
+  /* Edge-to-edge artwork: keep full horizontal width and adapt only vertical height. */
+  .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#020817}
+  .nv-hero picture:before{content:none}
+  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:fill;object-position:center}
   .nv-hero:after{background:linear-gradient(0deg,#020817 0%,transparent 7%);animation:none}
   .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
   .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
