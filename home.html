@@ -154,7 +154,21 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 .nv-island span{display:block;margin:3px 2px 0;color:#e1ecf7;font:11px/1.3 system-ui,sans-serif}
 .nv-island[aria-pressed=true],.nv-island:focus-visible{border-color:#ffe1a0;box-shadow:0 0 16px #e8b95ca0,inset 0 0 12px #cc9b3744}
 .nv-island:active{transform:scale(.97)}
-.nv-archipelago-status{min-height:1.5em;margin:13px 0 0;font:12px/1.5 system-ui,sans-serif;color:#e4c991}
+.nv-universe-language{display:flex;justify-content:flex-end;gap:6px;max-width:480px;margin:12px auto 0}
+.nv-universe-language button{min-width:44px;min-height:44px;border:1px solid #8e7040;border-radius:5px;background:#081528;color:#e8cf9d;font:600 11px system-ui,sans-serif;cursor:pointer}
+.nv-universe-language button[aria-pressed=true]{border-color:#e8c581;background:#23354a}
+#nvUniverseExplore{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.nv-island-detail{max-width:480px;margin:10px auto 0;overflow:hidden;border:1px solid #b78d47;border-radius:9px;background:linear-gradient(155deg,#10253a,#040d1f);box-shadow:0 6px 22px #0005}
+.nv-island-detail[hidden],#nvIslandInstitute[hidden]{display:none!important}
+.nv-island-banner{width:100%;height:auto;display:block;object-fit:contain;background:#040d1f}
+.nv-island-info{padding:15px 17px 16px}
+.nv-island-location{margin:0 0 6px;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.15em;color:#d9b97b}
+.nv-island-info h4{margin:0 0 9px;font:700 clamp(22px,6vw,30px)/1.2 Georgia,serif;letter-spacing:.07em;color:#f0d39b}
+#nvIslandDescription{margin:0;font:15px/1.55 system-ui,sans-serif;color:#e1eaf7}
+#nvIslandInstitute{display:block;max-width:calc(100% - 30px);margin:0 auto 17px}
+.nv-island-detail.nvu-reveal{animation:nvu-reveal .28s ease-out}
+@keyframes nvu-reveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nv-island-detail.nvu-reveal{animation:none}}
 /* NV-012: scroll-driven, reversible dissolve adapted from the desktop Asterios controller. */
 .nv-archipelago.nv-scroll-active [data-nv-reveal]{opacity:var(--nv-reveal-opacity,1);filter:blur(var(--nv-reveal-blur,0px));transform:translateY(var(--nv-reveal-y,0px)) scale(var(--nv-reveal-scale,1))}
 .nv-archipelago.nv-scroll-active .nv-archipelago-chevron{opacity:var(--nv-chevron-opacity,1)}
@@ -284,21 +298,26 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <div class="nv-archipelago-panel" data-nv-reveal>
 <img class="nv-archipelago-crest" src="images/asterios-mobile/crest.webp" alt="" width="300" height="313" loading="lazy" decoding="async">
 <p class="nv-archipelago-kicker">WELCOME TO THE</p>
-<h2 id="nvArchipelagoTitle">ASTERIOS <span>ARCHIPELAGO</span></h2>
+<h2 id="nvArchipelagoTitle">ASTÉRIOS <span>ARCHIPELAGO</span></h2>
 <div class="nv-archipelago-rule" aria-hidden="true"></div>
 <p class="nv-archipelago-copy">A place where the impossible and the possible coexist.<br>Everything began with a celestial event…<br>one that would change humanity forever.</p>
 <div class="nv-archipelago-rule" aria-hidden="true"></div>
 <p class="nv-archipelago-invite">TAKE MY HAND.<br>DON’T BE AFRAID…</p>
 <p class="nv-archipelago-motto">THERE’S A WORLD<br>BEYOND THE SKY</p>
 </div>
-<h3 data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><span class="nv-archipelago-chevron" aria-hidden="true"></span>
+<h3 id="nvUniverseExplore" tabindex="-1" data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><span class="nv-archipelago-chevron" aria-hidden="true"></span>
 <div class="nv-archipelago-grid" data-nv-reveal>
-<button class="nv-island" type="button" data-nv-island="asterios" aria-pressed="false"><img src="images/asterios-mobile/asterios.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ASTERIOS</strong><span>Where it all began</span></button>
-<button class="nv-island" type="button" data-nv-island="anthera" aria-pressed="false"><img src="images/asterios-mobile/anthera.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ANTHERA</strong><span>Where life evolved differently</span></button>
-<button class="nv-island" type="button" data-nv-island="aherion" aria-pressed="false"><img src="images/asterios-mobile/aherion.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AHERION</strong><span>Where time obeys no rules</span></button>
-<button class="nv-island" type="button" data-nv-island="aqualith" aria-pressed="false"><img src="images/asterios-mobile/aqualith.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AQUALITH</strong><span>Where the abyss remembers</span></button>
-</div><p class="nv-archipelago-status" id="nvArchipelagoStatus" role="status" aria-live="polite"></p>
-<button type="button" class="nvi-btn nvi-institute-link" data-nvi-open>ENTER ASTÉRIOS INSTITUTE</button></section>
+<button class="nv-island" type="button" data-nv-island="asterios" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/asterios.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ASTÉRIOS</strong><span>Where it all began</span></button>
+<button class="nv-island" type="button" data-nv-island="anthera" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/anthera.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ANTHERA</strong><span>Where life evolved differently</span></button>
+<button class="nv-island" type="button" data-nv-island="aherion" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/aherion.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AHERION</strong><span>Where time obeys no rules</span></button>
+<button class="nv-island" type="button" data-nv-island="aqualith" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/aqualith.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AQUALITH</strong><span>Where the ocean falls forever</span></button>
+</div>
+<div class="nv-universe-language" role="group" aria-label="Universe language"><button type="button" data-nvu-lang="en" aria-pressed="true">EN</button><button type="button" data-nvu-lang="es" aria-pressed="false">ES</button></div>
+<section id="nvIslandDetail" class="nv-island-detail" aria-labelledby="nvIslandTitle" hidden>
+<img id="nvIslandBanner" class="nv-island-banner" alt="" decoding="async" width="640" height="209">
+<div class="nv-island-info" aria-live="polite" aria-atomic="true"><p id="nvIslandLocation" class="nv-island-location"></p><h4 id="nvIslandTitle"></h4><p id="nvIslandDescription"></p></div>
+<button type="button" id="nvIslandInstitute" class="nvi-btn nvi-institute-link" data-nvi-open hidden>ENTER ASTÉRIOS INSTITUTE</button>
+</section></section>
 
 <section class="nv-institute" id="nvInstitute" aria-labelledby="nviTitle" lang="en">
 <div class="nvi-scene" role="img" aria-label="Astérios Institute overlooking the Pacific"><span data-nvi="arrival">THE TEMPLE OF FUTURE FORMATION</span></div>
@@ -476,14 +495,37 @@ document.getElementById('nvHome').addEventListener('click',()=>{effect();closeDr
 effectsBtn.addEventListener('click',()=>{effects=!effects;save('nvEffectsEnabled',String(effects));syncEffects();if(effects)effect()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeDrawer(true)});
 document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))closeDrawer()});
-const nvIslands=[...root.querySelectorAll('[data-nv-island]')],nvIslandStatus=document.getElementById('nvArchipelagoStatus');
+const nvIslands=[...root.querySelectorAll('[data-nv-island]')];
+const nvuDetail=document.getElementById('nvIslandDetail'),nvuBanner=document.getElementById('nvIslandBanner'),nvuTitle=document.getElementById('nvIslandTitle'),nvuLocation=document.getElementById('nvIslandLocation'),nvuDescription=document.getElementById('nvIslandDescription'),nvuInstitute=document.getElementById('nvIslandInstitute'),nvuHeading=document.getElementById('nvUniverseExplore');
+const nvuLangs=[...root.querySelectorAll('[data-nvu-lang]')];
+let nvuLang=read('nvUniverseLang','en')==='es'?'es':'en',nvuSelected=null;
+const nvuData={
+asterios:{name:'ASTÉRIOS',image:'images/institute/campus.jpg',w:1000,h:690,en:['Where it all began','NORTH · ISLAND','The most peaceful island in the archipelago, with green forests, gentle hills, tranquil lagoons and welcoming coasts. Home of the Astérios Institute.'],es:['Donde todo comenzó','NORTE · ISLA','La isla más serena del archipiélago, con bosques verdes, colinas suaves, lagunas tranquilas y costas acogedoras. Hogar del Instituto Astérios.']},
+anthera:{name:'ANTHERA',image:'images/asterios-mobile/anthera.webp',w:640,h:209,en:['Where life evolved differently','SOUTH · ISLAND','A lush jungle of mutating wildlife, reactive vegetation and black volcanic terrain. Hidden among its forests is the Central Laboratory of Valemont Corp.'],es:['Donde la vida evolucionó de otra manera','SUR · ISLA','Una selva exuberante de fauna mutante, vegetación reactiva y suelo volcánico negro. Entre sus bosques se encuentra el Laboratorio Central de Valemont Corp.']},
+aherion:{name:'AHERION',image:'images/asterios-mobile/aherion.webp',w:640,h:209,en:['Where time obeys no rules','WEST · ISLAND','An ecosystem suspended in the air, where even the roots of trees float. Touching the ground can make you disappear into another timeline.'],es:['Donde el tiempo no obedece reglas','OESTE · ISLA','Un ecosistema suspendido en el aire, donde hasta las raíces de los árboles flotan. Tocar el suelo puede hacerte desaparecer y transportarte a otra línea temporal.']},
+aqualith:{name:'AQUALITH',image:'images/asterios-mobile/aqualith.webp',w:640,h:209,en:['Where the ocean falls forever','EAST · INFINITE CRATER','Not an island, but an infinite oceanic crater. Water falls endlessly along its vertical walls, through which extraordinary creatures move beneath a sky of perpetual lightning.'],es:['Donde el océano cae eternamente','ESTE · CRÁTER INFINITO','No es una isla, sino un cráter oceánico infinito. El agua cae eternamente por sus paredes verticales, que criaturas extraordinarias atraviesan bajo un cielo de relámpagos perpetuos.']}
+};
+function nvuRender(){
+const es=nvuLang==='es';
+nvuHeading.textContent=es?'EXPLORA EL ARCHIPIÉLAGO':'EXPLORE THE ARCHIPELAGO';
+nvuHeading.lang=nvuLang;
+nvuLangs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvuLang===nvuLang)));
+nvIslands.forEach(b=>{const k=b.dataset.nvIsland;b.lang=nvuLang;b.querySelector('span').textContent=nvuData[k][nvuLang][0];b.setAttribute('aria-pressed',String(k===nvuSelected));});
+if(!nvuSelected){nvuDetail.hidden=true;return;}
+const d=nvuData[nvuSelected],copy=d[nvuLang];
+nvuDetail.lang=nvuLang;nvuBanner.width=d.w;nvuBanner.height=d.h;nvuBanner.alt=d.name;
+if(nvuBanner.getAttribute('src')!==d.image)nvuBanner.src=d.image;
+nvuTitle.textContent=d.name;nvuLocation.textContent=copy[1];nvuDescription.textContent=copy[2];
+nvuInstitute.hidden=nvuSelected!=='asterios';nvuInstitute.textContent=es?'ENTRAR AL INSTITUTO ASTÉRIOS':'ENTER ASTÉRIOS INSTITUTE';
+nvuDetail.hidden=false;
+}
 nvIslands.forEach(button=>button.addEventListener('click',()=>{
- const selected=button.getAttribute('aria-pressed')==='true';
- nvIslands.forEach(item=>item.setAttribute('aria-pressed','false'));
- if(!selected){button.setAttribute('aria-pressed','true');nvIslandStatus.textContent=button.querySelector('strong').textContent+' — '+button.querySelector('span').textContent}
- else nvIslandStatus.textContent='';
- effect('open');
+nvuSelected=button.dataset.nvIsland;nvuRender();effect('open');
+nvuDetail.classList.remove('nvu-reveal');void nvuDetail.offsetWidth;nvuDetail.classList.add('nvu-reveal');
+nvuDetail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }));
+nvuLangs.forEach(b=>b.addEventListener('click',()=>{nvuLang=b.dataset.nvuLang;save('nvUniverseLang',nvuLang);nvuRender();effect();}));
+nvuRender();
 // Same smoothstep opacity curve and coupled blur/movement/scale as desktop.
 // Mobile layers are stacked, so each layer's own position drives its phase.
 const nvArchipelago=document.getElementById('nvArchipelago');
@@ -580,7 +622,7 @@ litDeck.addEventListener('pointerup',e=>{if(!litTouch||e.pointerId!==litTouch.id
 litDeck.addEventListener('pointercancel',()=>litTouch=null);
 litCovers.forEach(b=>b.addEventListener('click',()=>{if(performance.now()-litSwipedAt<300)return;const i=+b.dataset.litIndex;if(i!==litIndex)litSelect(i,false);litToggle()}));
 litDeck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();litSelect(litIndex+(e.key==='ArrowRight'?1:-1));litCovers[litIndex].focus()}});
-root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();nvArchipelago.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'})}));
+root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();nvuHeading.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});nvuHeading.focus({preventScroll:true})}));
 root.querySelectorAll('[data-nv-books]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();lit.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});document.getElementById('nvLitTitle').setAttribute('tabindex','-1');document.getElementById('nvLitTitle').focus({preventScroll:true})}));
 const litLayers=[...lit.querySelectorAll('[data-lit-reveal]')];let litFrame=0;
 function litReveal(){litFrame=0;if(nvMotion.matches||!nvPortrait.matches){lit.classList.remove('nv-scroll-active');return}const vh=window.visualViewport?.height||innerHeight,vt=window.visualViewport?.offsetTop||0,top=lit.getBoundingClientRect().top-vt,remaining=Math.max(0,document.documentElement.scrollHeight-(scrollY+vt+vh));litLayers.forEach(el=>{const o=nvScrollPhase(top+el.offsetTop,vh,remaining);el.style.setProperty('--nv-lit-opacity',o.toFixed(4));el.style.setProperty('--nv-lit-blur',((1-o)*7).toFixed(2)+'px');el.style.setProperty('--nv-lit-y',((1-o)*24).toFixed(2)+'px')});lit.classList.add('nv-scroll-active')}
