@@ -45,8 +45,11 @@ body{display:block;color:#edfaff}
 .nv-footer{border-top:1px solid #427ca452;padding:16px 4px 0;color:#c4d4e8;font:11px/1.55 system-ui,sans-serif}
 .nv-footer p{margin:0 0 9px}
 .nv-drawer[hidden]{display:none}
-.nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:rgba(4,20,43,.68);box-shadow:0 0 28px #078cff66;-webkit-backdrop-filter:blur(5px) saturate(1.15);backdrop-filter:blur(5px) saturate(1.15)}
+.nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:rgba(4,20,43,.32);box-shadow:0 0 28px #078cff66;isolation:isolate}
 .nv-drawer{max-height:calc(100% - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+/* NV-008: explicit art-aligned frosted glass, even when Safari backdrop rendering fails. */
+.nv-drawer::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px;pointer-events:none;background-image:linear-gradient(180deg,rgba(4,20,43,.48),rgba(4,20,43,.55)),url("images/novaverse-mobile-master-v2.webp");background-size:100% 100%,min(100vw,650px) auto;background-position:center, -12px calc(-64px - env(safe-area-inset-top,0px));background-repeat:no-repeat;filter:blur(8px);opacity:.95}
+.nv-drawer button,.nv-drawer h2{text-shadow:0 1px 4px #000,0 0 8px #001024}
 .nv-drawer h2{font:700 14px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.16em;color:#bcefff;margin:0 0 8px;text-shadow:0 0 10px #39cfff77}
 .nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:600 13px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.065em;padding:8px 4px;cursor:pointer}
 .nv-drawer button:last-child{border:0}
@@ -166,97 +169,63 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <script>
 const introPending=new URLSearchParams(location.search).get('intro')==='1';
 const nvMedia=document.getElementById('music'),nvIntro=document.getElementById('nvIntro'),nvEnter=document.getElementById('enterButton'),nvSkip=document.getElementById('nvSkipIntro');
-const nvAnthem='audio/novaverse-anthem.mp3',nvStudio='video/novaversal-studios-intro.mp4';
-let nvIntroPhase=introPending?'ready':'home',nvLoadTimer;
+const nvAnthem='audio/novaverse-anthem.mp3',nvContinuous='video/novaverse-continuous-intro.mp4',nvIntroEnd=5.25;
+let nvIntroPhase=introPending?'ready':'home',nvLoadTimer,nvWanted=false,nvStarting=false;
 const nvMain=document.querySelectorAll('main');
 const nvDesktopMusic=document.getElementById('toggle'),nvMobileMusic=document.getElementById('nvMusic'),nvMuteLine=document.getElementById('nvMuteLine'),nvFeedback=document.getElementById('nvFeedback');
-let nvCtx,nvBufferPromise,nvSource,nvWanted=false,nvRequest=0,nvStarting=false,nvOffset=0,nvStartedAt=0;
 function nvRememberMusic(v){try{localStorage.setItem('musicEnabled',v)}catch{}}
 function nvPref(){try{return localStorage.getItem('musicEnabled')}catch{return null}}
-function nvIsPlaying(){return nvIntroPhase==='home'&&((!!nvSource&&nvCtx?.state==='running')||!nvMedia.paused)}
+function nvIsPlaying(){return nvIntroPhase==='home'&&!nvMedia.paused&&!nvMedia.ended&&!nvMedia.muted}
 function nvSyncMusic(){
- const on=nvIsPlaying();
- nvDesktopMusic.textContent=on?'♪ MUSIC ON':'♪ MUSIC OFF';
- nvDesktopMusic.setAttribute('aria-pressed',String(on));
- nvMobileMusic.setAttribute('aria-pressed',String(on));
- nvMobileMusic.setAttribute('aria-label',on?'Turn music off':'Turn music on');
- nvMuteLine.style.display=on?'none':'';
+ const on=nvIsPlaying();nvDesktopMusic.textContent=on?'♪ MUSIC ON':'♪ MUSIC OFF';
+ nvDesktopMusic.setAttribute('aria-pressed',String(on));nvMobileMusic.setAttribute('aria-pressed',String(on));
+ nvMobileMusic.setAttribute('aria-label',on?'Turn music off':'Turn music on');nvMuteLine.style.display=on?'none':'';
 }
-function nvUnlock(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  if(!nvCtx){nvCtx=new AC();nvCtx.addEventListener('statechange',nvSyncMusic)}
-  if(nvCtx.state!=='running')nvCtx.resume().catch(()=>{});
-  if(!nvBufferPromise)nvBufferPromise=fetch(nvAnthem).then(r=>{if(!r.ok)throw Error('Soundtrack unavailable');return r.arrayBuffer()}).then(bytes=>nvCtx.decodeAudioData(bytes)).catch(()=>null);
- }catch{}
-}
-function nvStopSource(){
- if(!nvSource)return;
- if(nvCtx?.state==='running'&&nvSource.buffer?.duration)nvOffset=(nvOffset+Math.max(0,nvCtx.currentTime-nvStartedAt))%nvSource.buffer.duration;
- try{nvSource.stop();nvSource.disconnect()}catch{}nvSource=null;
-}
-function nvStopMusic(){
- nvWanted=false;nvStarting=false;++nvRequest;nvStopSource();nvMedia.pause();nvRememberMusic('false');nvSyncMusic();
-}
+function nvStopMusic(){nvWanted=false;nvStarting=false;nvMedia.pause();nvRememberMusic('false');nvSyncMusic()}
 async function nvStartMusic(){
  if(nvIntroPhase!=='home'||nvStarting||nvIsPlaying())return;
- nvWanted=true;nvStarting=true;const request=++nvRequest;nvRememberMusic('true');
- // Direct gestures call this synchronously; automatic entry reuses the unlocked context.
- nvUnlock();
- try{
-  if(nvCtx&&nvBufferPromise&&nvCtx.state==='running'){
-   const buffer=await nvBufferPromise;
-   if(request!==nvRequest||!nvWanted)return;
-   if(buffer&&nvCtx.state==='running'){
-    nvMedia.pause();nvStopSource();
-    const source=nvCtx.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(nvCtx.destination);nvStartedAt=nvCtx.currentTime;source.start(0,nvOffset%buffer.duration);nvSource=source;
-    nvSyncMusic();return;
-   }
-  }
-  if(request!==nvRequest||!nvWanted)return;
-  nvStopSource();nvMedia.muted=false;await nvMedia.play();
-  if(request!==nvRequest||!nvWanted){if(!nvWanted)nvMedia.pause();return}
-  nvSyncMusic();
- }catch{
-  if(request===nvRequest&&nvWanted){nvSyncMusic();nvFeedback.textContent='Tap the music icon to start the soundtrack.'}
- }finally{if(request===nvRequest)nvStarting=false;nvSyncMusic()}
+ nvWanted=true;nvStarting=true;nvRememberMusic('true');
+ try{nvMedia.muted=false;if(nvMedia.ended)nvMedia.currentTime=introPending?nvIntroEnd:0;await nvMedia.play();if(!nvWanted)nvMedia.pause()}
+ catch{if(nvWanted)nvFeedback.textContent='Tap the music icon to start the soundtrack.'}
+ finally{nvStarting=false;nvSyncMusic()}
 }
-function nvToggleMusic(){
- if(nvIntroPhase!=='home')return;
- if(nvIsPlaying()||nvStarting){nvStopMusic();return}
- if(nvSource)nvStopSource();
- nvStartMusic();
-}
+function nvToggleMusic(){if(nvIntroPhase!=='home')return;if(nvIsPlaying()||nvStarting)nvStopMusic();else nvStartMusic()}
 function nvShowHome(){
  if(nvIntroPhase==='home')return;
- nvIntroPhase='home';clearTimeout(nvLoadTimer);nvMedia.pause();
+ nvIntroPhase='home';clearTimeout(nvLoadTimer);
+ // Keep the continuous MP4 playing: no pause, source switch, or navigation.
  nvMedia.classList.remove('nv-intro-video');nvMedia.setAttribute('aria-hidden','true');
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
- nvMedia.loop=true;nvMedia.muted=false;nvMedia.src=nvAnthem;nvMedia.preload='auto';
- nvRememberMusic('true');nvStartMusic();
+ nvWanted=true;nvRememberMusic('true');nvSyncMusic();
  try{history.replaceState(history.state,'',location.pathname)}catch{}window.scrollTo(0,0);
 }
-function nvWatchLoad(){clearTimeout(nvLoadTimer);if(nvIntroPhase==='playing')nvLoadTimer=setTimeout(nvShowHome,12000)}
-['play','pause','playing','ended','error'].forEach(event=>nvMedia.addEventListener(event,nvSyncMusic));
+function nvFallback(){
+ if(nvIntroPhase==='home')return;
+ nvMedia.pause();nvMedia.src=nvAnthem;nvMedia.loop=true;nvShowHome();nvStartMusic();
+}
+function nvWatchLoad(){clearTimeout(nvLoadTimer);if(nvIntroPhase==='playing')nvLoadTimer=setTimeout(nvFallback,15000)}
+function nvEnterVideo(skip){
+ if(nvIntroPhase==='home')return;
+ nvIntroPhase='playing';nvEnter.hidden=true;nvMedia.muted=false;
+ if(skip){try{nvMedia.currentTime=nvIntroEnd}catch{}nvShowHome()}
+ else{nvMedia.classList.add('nv-intro-video');nvMedia.setAttribute('aria-hidden','false');nvWatchLoad()}
+ nvMedia.play().catch(()=>{if(nvIntroPhase==='playing')nvFallback();else nvSyncMusic()});
+}
+['play','pause','playing','ended','error','volumechange'].forEach(event=>nvMedia.addEventListener(event,nvSyncMusic));
 nvDesktopMusic.addEventListener('click',nvToggleMusic);
 if(introPending){
  nvIntro.hidden=false;nvSkip.hidden=false;nvMain.forEach(el=>{el.inert=true;el.setAttribute('aria-hidden','true')});
- nvMedia.loop=false;nvMedia.src=nvStudio;nvMedia.preload='auto';
- nvEnter.addEventListener('click',()=>{
-  if(nvIntroPhase!=='ready')return;
-  nvUnlock(); // Unlock Web Audio inside the original ENTER gesture, before any await.
-  nvIntroPhase='playing';nvEnter.hidden=true;nvMedia.classList.add('nv-intro-video');nvMedia.setAttribute('aria-hidden','false');nvMedia.muted=false;
-  nvWatchLoad();nvMedia.play().catch(nvShowHome);
- });
- nvSkip.addEventListener('click',()=>{nvUnlock();nvShowHome()});
- nvMedia.addEventListener('ended',()=>{if(nvIntroPhase==='playing')nvShowHome()});
- nvMedia.addEventListener('error',()=>{if(nvIntroPhase==='playing')nvShowHome()});
+ nvMedia.loop=false;nvMedia.src=nvContinuous;nvMedia.preload='auto';
+ nvEnter.addEventListener('click',()=>{if(nvIntroPhase==='ready')nvEnterVideo(false)});
+ nvSkip.addEventListener('click',()=>nvEnterVideo(true));
+ nvMedia.addEventListener('timeupdate',()=>{if(nvIntroPhase==='playing'&&nvMedia.currentTime>=nvIntroEnd)nvShowHome()});
+ nvMedia.addEventListener('ended',()=>{if(nvIntroPhase==='playing'){nvFallback();return}if(nvWanted){nvMedia.currentTime=nvMedia.loop?0:nvIntroEnd;nvStartMusic()}});
+ nvMedia.addEventListener('error',()=>{if(nvIntroPhase==='playing')nvFallback()});
  nvMedia.addEventListener('playing',()=>clearTimeout(nvLoadTimer));
  nvMedia.addEventListener('waiting',nvWatchLoad);
 }else{
- nvMedia.loop=true;nvMedia.src=nvAnthem;
- if(nvPref()==='true')nvStartMusic();
+ nvMedia.loop=true;nvMedia.src=nvAnthem;if(nvPref()==='true')nvStartMusic();
 }
 nvSyncMusic();
 </script>
