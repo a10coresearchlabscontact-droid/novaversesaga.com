@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title><meta name="novaverse-build" content="NV-015">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NovaVerse Saga — Coming Soon</title><meta name="novaverse-build" content="NV-016">
 <meta name="description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
 <link rel="canonical" href="https://novaversesaga.com/home.html">
 <meta property="og:type" content="website">
@@ -213,6 +213,12 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 .nv-lit-buy{display:inline-block;color:#091122;background:#e4bd75;border-radius:5px;padding:14px 20px;text-decoration:none;font:700 12px system-ui;letter-spacing:.08em}
 .nv-lit-buy[hidden]{display:none}
 }
+
+/* NV-016: center the entire approved composition in available first-screen space. */
+@media (max-width:900px) and (orientation:portrait){
+  .nv-first-screen{align-content:center;background:linear-gradient(180deg,#000 0%,#020817 14%,#020817 100%)}
+  .nv-hero picture:after{content:"";position:absolute;z-index:2;inset:0 0 auto;height:clamp(18px,6vw,42px);background:linear-gradient(180deg,#000,transparent);pointer-events:none}
+}
 </style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -348,7 +354,7 @@ function nvShowHome(){
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
  nvWanted=true;nvRememberMusic('true');nvSyncMusic();
- try{history.replaceState(history.state,'',location.pathname+'?v=015')}catch{}window.scrollTo(0,0);
+ try{history.replaceState(history.state,'',location.pathname+'?v=016')}catch{}window.scrollTo(0,0);
 }
 function nvFallback(){
  if(nvIntroPhase==='home')return;
