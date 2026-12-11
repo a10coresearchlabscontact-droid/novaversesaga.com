@@ -48,3 +48,15 @@
 .nvi-reveal:focus-within{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.nvi-reveal,.nvi-reveal.nvi-wait{opacity:1;transform:none;transition:none}.nvi-cube .pulse{animation:none}}
 }
+
+@media(max-width:900px) and (orientation:portrait){
+.nvi-original-crest{display:block;width:82%;max-width:110px;height:90px;object-fit:contain;margin:4px auto;border-radius:4px}
+.nvi-result .nvi-original-crest{height:146px;max-width:124px}
+.nvi-mission[hidden]{display:none!important}
+.nvi-mission{margin-top:22px}
+.nvi-encounter{background:radial-gradient(ellipse at 50% 30%,#18344d,#06111e 70%);border:1px solid #6b90aa60;border-radius:12px;margin:12px 0;padding:14px}
+.nvi-encounter img{width:160px;height:160px;object-fit:contain;filter:drop-shadow(0 0 15px #65baff30)}
+.nvi-encounter h4{font:700 18px Georgia;color:#e6d3a7;margin:6px}
+.nvi-encounter p{font:13px/1.6 system-ui;color:#d4e2ef}
+.nvi-count,.nvi-complete{font:700 12px/1.6 system-ui;letter-spacing:.07em;color:var(--group)}
+}
