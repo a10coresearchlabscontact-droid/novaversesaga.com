@@ -101,7 +101,13 @@ body{display:block;color:#edfaff}
   .nv-hero picture:before{content:none}
   .nv-art{position:relative;inset:auto;z-index:1;display:block;width:100%;height:auto;max-width:none;object-fit:contain;object-position:50% 50%}
   .nv-hero:after{z-index:2;background:linear-gradient(0deg,#020817 0%,transparent 5%);animation:none}
-  .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
+  /* NV-009: lift only the lower controls into the dark foreground when the full-width art and controls exceed the first viewport. */
+  .nv-content{
+    --nv-fold-overlap:clamp(0px,calc(min(100vw,650px) * 1.5 + 190px + max(8px,env(safe-area-inset-bottom,0px)) - 100svh),96px);
+    margin:calc(0px - var(--nv-fold-overlap)) 0 0;
+    padding:0 10px;z-index:2;min-width:0;
+    background:linear-gradient(180deg,#02081722 0%,#020817eb 44px,#051126 55%,#020817);
+  }
   .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
   .nv-grid{gap:4px}
   .nv-tile{min-height:44px;padding:4px 8px;font-size:clamp(10px,2.6vw,15px)}
