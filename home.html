@@ -92,10 +92,10 @@ body{display:block;color:#edfaff}
     background:#020817;
   }
   .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
-  /* Edge-to-edge artwork: keep full horizontal width and adapt only vertical height. */
+  /* Full-bleed artwork, original aspect ratio. Crop excess cosmic background, favoring the title and characters. */
   .nv-hero picture{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#020817}
   .nv-hero picture:before{content:none}
-  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:fill;object-position:center}
+  .nv-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 18%}
   .nv-hero:after{background:linear-gradient(0deg,#020817 0%,transparent 7%);animation:none}
   .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
   .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
