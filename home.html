@@ -79,11 +79,39 @@ body{display:block;color:#edfaff}
 .nv-footer p{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.nv-hero:after{animation:none}}
 }
+
+/* NV-001: fit the complete mobile landing composition above the fold.
+   Small viewport units reserve space for Safari's expanded browser controls. */
+@media (max-width:900px) and (orientation:portrait){
+  .nv-mobile{background:#020817}
+  .nv-first-screen{
+    display:grid;grid-template-rows:minmax(0,1fr) auto;
+    height:100vh;height:100svh;min-height:540px;
+    padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
+    position:relative;isolation:isolate;
+    background:radial-gradient(ellipse at 50% 45%,#14254d,#020817 75%);
+  }
+  .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
+  .nv-hero picture{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at center,#132c51,#020817 78%)}
+  .nv-hero picture:before{content:"";position:absolute;inset:-16px;background:url('images/novaverse-mobile-master.webp') center/cover no-repeat;filter:blur(22px);opacity:.23}
+  .nv-art{object-fit:contain;object-position:center center}
+  .nv-hero:after{background:linear-gradient(0deg,#020817 0%,transparent 7%);animation:none}
+  .nv-content{margin:0;padding:0 10px;z-index:2;background:linear-gradient(180deg,#020817,#051126 55%,#020817);min-width:0}
+  .nv-soon{min-height:40px;margin:0 auto 7px;font-size:clamp(18px,5.8vw,38px);letter-spacing:.15em}
+  .nv-grid{gap:4px}
+  .nv-tile{min-height:44px;padding:4px 8px;font-size:clamp(10px,2.6vw,15px)}
+  .nv-feedback{margin:3px 0 0;min-height:14px;font-size:10px;line-height:1.35}
+  .nv-tagline{margin:5px 0 0;padding:0 0 8px;font-size:clamp(10px,3vw,18px);line-height:1.3;letter-spacing:.10em}
+  .nv-footer{padding:18px 18px max(16px,env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid #427ca452}
+  .nv-drawer{max-height:calc(100svh - 84px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));z-index:6}
+}
+
 </style></head><body><main class="stage" aria-label="NovaVerse illustrated universe">
 <div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>NOVAVERSE<br>APP</span><span>MORE TO<br>COME...</span></div>
 <div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button><audio id="music" loop preload="none" src="audio/novaverse-anthem.mp3"></audio></main>
 
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
+<div class="nv-first-screen">
 <div class="nv-hero">
 <picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="864" height="1536" fetchpriority="high"></picture>
 <div class="nv-top">
@@ -114,8 +142,9 @@ body{display:block;color:#edfaff}
 <button type="button" class="nv-tile" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button></nav>
 <p class="nv-feedback" id="nvFeedback" role="status" aria-live="polite">The adventure is just beginning.</p>
 <p class="nv-tagline">THERE’S A WORLD BEYOND THE SKY.</p>
-<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, NovaVerse App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </section>
+</div>
+<footer class="nv-footer"><p>© 2026 Dr. William J. Atencio González. All Rights Reserved.</p><p>NovaVerse™, NovaVerse Saga™, NovaVerse App™, Codex Asterion™, NovaWallet™, Rulo’s Gadget House™ and related characters, worlds, logos, artworks, storylines, designs, concepts and associated properties are the intellectual property of Dr. William J. Atencio González.</p></footer>
 </main>
 
 <script>const a=document.getElementById('music'),b=document.getElementById('toggle');function sync(){b.textContent=a.paused?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!a.paused))}a.addEventListener('play',sync);a.addEventListener('pause',sync);const pref=()=>{try{return localStorage.getItem('musicEnabled')}catch{return null}};const remember=(v)=>{try{localStorage.setItem('musicEnabled',v)}catch{}};b.onclick=async()=>{if(a.paused){try{await a.play();remember('true')}catch{sync()}}else{a.pause();remember('false')}};if(pref()==='true')a.play().catch(sync);sync();</script><script>
