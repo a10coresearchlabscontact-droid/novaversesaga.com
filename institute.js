@@ -34,7 +34,7 @@ function renderWorkshop(){const g=groups[group];root.style.setProperty('--group'
 function translate(){root.lang=lang;renderDubs();for(const el of root.querySelectorAll('[data-nvi]'))el.textContent=t(el.dataset.nvi);for(const b of root.querySelectorAll('[data-nvi-lang]'))b.setAttribute('aria-pressed',String(b.dataset.nviLang===lang));for(const b of document.querySelectorAll('[data-nvi-open]'))if(b.id!=='nvIslandInstitute')b.textContent=t('enter');$('nviPark').textContent=t('park');renderMission();if(stage==='quiz')renderQuiz();if(stage==='result')renderResult();if(stage==='workshop')renderWorkshop()}
 function reset(){answers=[];activated=false;tied=false;group=0;discoveries.clear();renderMission();show('welcome')}
 function payload(){return {version:1,discoveries:[...discoveries],group:groups[group].name,finish:config.nviFinish,module:config.nviModule,display:config.nviDisplay,language:lang}}
-for(const b of root.querySelectorAll('[data-nvi-lang]'))b.onclick=()=>{lang=b.dataset.nviLang;translate()};
+for(const b of root.querySelectorAll('[data-nvi-lang]'))b.onclick=()=>{lang=b.dataset.nviLang;translate();window.dispatchEvent(new CustomEvent('nv:institute-language',{detail:lang}))};
 for(const b of root.querySelectorAll('[data-nvi-reset]'))b.onclick=reset;
 for(const b of document.querySelectorAll('[data-nvi-open]'))b.onclick=()=>root.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 $('nviGroups').innerHTML=groups.map((_,i)=>crest(i)).join('');
@@ -64,6 +64,8 @@ function renderMission(){
 }
 const park=document.createElement('p');park.id='nviPark';park.className='nvi-note';$('nviWorkshop').append(park);
 try{const p=JSON.parse(localStorage.getItem(storage)||'null');if(p?.version===1){const i=groups.findIndex(g=>g.name===p.group);if(i>=0&&Object.entries(options).every(([id,list])=>list.some(x=>x[0]===p[({nviFinish:'finish',nviModule:'module',nviDisplay:'display'})[id]]))){group=i;lang=p.language==='es'?'es':'en';config={nviFinish:p.finish,nviModule:p.module,nviDisplay:p.display};activated=true;if(Array.isArray(p.discoveries))p.discoveries.filter(x=>encounters.some(c=>c.id===x)).forEach(x=>discoveries.add(x));renderWorkshop();show('workshop',false)}}}catch{}
+try{const pref=localStorage.getItem('nvSiteLang');if(pref==='en'||pref==='es')lang=pref}catch{}
+window.addEventListener('nv:language',e=>{lang=e.detail==='es'?'es':'en';translate()});
 translate();
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('nvi-wait',!e.isIntersecting)},{threshold:.1});for(const e of root.querySelectorAll('.nvi-reveal'))io.observe(e)}
 })();

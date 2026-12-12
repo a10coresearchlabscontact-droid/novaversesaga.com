@@ -53,6 +53,7 @@ body{display:block;color:#edfaff}
 .nv-drawer h2{font:700 14px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.16em;color:#bcefff;margin:0 0 8px;text-shadow:0 0 10px #39cfff77}
 .nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:600 13px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.065em;padding:8px 4px;cursor:pointer}
 .nv-drawer button:last-child{border:0}
+#nvLanguageOptions[hidden]{display:none}#nvLanguageOptions{padding-left:14px}#nvLanguageOptions button[aria-pressed=true]{color:#8eeaff;border-left:2px solid #8eeaff;padding-left:8px}
 .nv-mobile button:focus-visible{outline:2px solid #ffdb9d;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.nv-soon,.nv-tile.nv-flash:after{animation:none}.nv-icon:active,.nv-tile:active,.nv-drawer button:active{transform:none}}
 }
@@ -279,7 +280,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <button type="button" data-nv-label="Rulo's Gadget House" data-nv-message="Rulo’s gadgets are coming soon.">RULO'S GADGET HOUSE</button>
 <button type="button" data-nv-label="AtencIA™ App" data-nv-message="The AtencIA™ App is coming soon.">AtencIA™ App</button>
 <button type="button" data-nv-label="More" data-nv-message="More discoveries await.">MORE TO COME…</button>
-<button type="button" id="nvEffects" aria-pressed="true">SOUND EFFECTS: ON</button></nav>
+<button type="button" id="nvLanguage" aria-expanded="false" aria-controls="nvLanguageOptions">LANGUAGE / IDIOMA</button><div id="nvLanguageOptions" hidden role="group" aria-label="Language / Idioma"><button type="button" data-nv-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-nv-lang="es" lang="es" aria-pressed="false">Español</button></div></nav>
 </div>
 <section class="nv-content" aria-label="Coming soon">
 <h1 class="nv-soon">COMING SOON</h1>
@@ -468,12 +469,12 @@ nvSyncMusic();
 </script>
 <script>
 (()=>{
-const root=document.querySelector('.nv-mobile'),menu=document.getElementById('nvMenu'),drawer=document.getElementById('nvDrawer'),music=document.getElementById('nvMusic'),audio=document.getElementById('music'),feedback=document.getElementById('nvFeedback'),effectsBtn=document.getElementById('nvEffects'),line=document.getElementById('nvMuteLine');
+const root=document.querySelector('.nv-mobile'),menu=document.getElementById('nvMenu'),drawer=document.getElementById('nvDrawer'),music=document.getElementById('nvMusic'),audio=document.getElementById('music'),feedback=document.getElementById('nvFeedback'),languageBtn=document.getElementById('nvLanguage'),languageOptions=document.getElementById('nvLanguageOptions'),line=document.getElementById('nvMuteLine');
 const read=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
-let effects=read('nvEffectsEnabled','true')==='true',ctx;
+let ctx;
 function effect(kind='tap'){
- if(!effects)return;
+ if(!nvWanted)return;
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   ctx??=new AC();const play=()=>{if(ctx.state!=='running')return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='open'?520:950,t);o.frequency.exponentialRampToValueAtTime(kind==='open'?1040:540,t+.15);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2);const bell=ctx.createOscillator(),bg=ctx.createGain();bell.type='triangle';bell.frequency.setValueAtTime(kind==='open'?1560:1320,t);bell.frequency.exponentialRampToValueAtTime(kind==='open'?2080:780,t+.18);bg.gain.setValueAtTime(.0001,t);bg.gain.exponentialRampToValueAtTime(.018,t+.015);bg.gain.exponentialRampToValueAtTime(.0001,t+.24);bell.connect(bg);bg.connect(ctx.destination);bell.start(t);bell.stop(t+.25)};
@@ -482,10 +483,10 @@ function effect(kind='tap'){
 }
 function syncMobile(){nvSyncMusic()}
 function closeDrawer(focus=false){drawer.hidden=true;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');if(focus)menu.focus()}
-function syncEffects(){effectsBtn.setAttribute('aria-pressed',String(effects));effectsBtn.textContent='SOUND EFFECTS: '+(effects?'ON':'OFF')}
+
 audio.addEventListener('play',syncMobile);audio.addEventListener('pause',syncMobile);
 menu.addEventListener('click',()=>{effect('open');if(drawer.hidden){drawer.hidden=false;menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation')}else closeDrawer()});
-music.addEventListener('click',()=>{effect();nvToggleMusic()});
+music.addEventListener('click',()=>{nvToggleMusic()});
 root.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button)return;
  if(button.closest('#nvInstitute')||button.hasAttribute('data-nvi-open'))effect();
@@ -493,7 +494,7 @@ root.addEventListener('click',e=>{
  if(button.dataset.nvMessage){effect('open');button.classList.remove('nv-flash');void button.offsetWidth;button.classList.add('nv-flash');feedback.textContent=button.dataset.nvMessage;if(drawer.contains(button)){closeDrawer(true);feedback.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 });
 document.getElementById('nvHome').addEventListener('click',()=>{effect();closeDrawer(true);window.scrollTo({top:0,behavior:'auto'})});
-effectsBtn.addEventListener('click',()=>{effects=!effects;save('nvEffectsEnabled',String(effects));syncEffects();if(effects)effect()});
+languageBtn.addEventListener('click',()=>{languageOptions.hidden=!languageOptions.hidden;languageBtn.setAttribute('aria-expanded',String(!languageOptions.hidden));effect()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeDrawer(true)});
 document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))closeDrawer()});
 const nvIslands=[...root.querySelectorAll('[data-nv-island]')];
@@ -525,7 +526,7 @@ nvuSelected=button.dataset.nvIsland;nvuRender();effect('open');
 nvuDetail.classList.remove('nvu-reveal');void nvuDetail.offsetWidth;nvuDetail.classList.add('nvu-reveal');
 nvuDetail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }));
-nvuLangs.forEach(b=>b.addEventListener('click',()=>{nvuLang=b.dataset.nvuLang;save('nvUniverseLang',nvuLang);nvuRender();effect();}));
+nvuLangs.forEach(b=>b.addEventListener('click',()=>{setSiteLanguage(b.dataset.nvuLang);effect();}));
 nvuRender();
 // Same smoothstep opacity curve and coupled blur/movement/scale as desktop.
 // Mobile layers are stacked, so each layer's own position drives its phase.
@@ -615,7 +616,7 @@ document.getElementById('nvLitBack').addEventListener('click',()=>{effect();litD
 document.getElementById('nvLitPrev').addEventListener('click',()=>litSelect(litIndex-1));
 document.getElementById('nvLitNext').addEventListener('click',()=>litSelect(litIndex+1));
 litDots.forEach(b=>b.addEventListener('click',()=>litSelect(+b.dataset.litDot)));
-litLangs.forEach(b=>b.addEventListener('click',()=>{litLang=b.dataset.litLang;save('nvLiteraryLang',litLang);litRender();effect()}));
+litLangs.forEach(b=>b.addEventListener('click',()=>{setSiteLanguage(b.dataset.litLang);effect()}));
 litCta.addEventListener('click',litToggle);
 let litTouch=null,litSwipedAt=0;
 litDeck.addEventListener('pointerdown',e=>{if(e.isPrimary)litTouch={x:e.clientX,y:e.clientY,id:e.pointerId}});
@@ -630,6 +631,25 @@ function litReveal(){litFrame=0;if(nvMotion.matches||!nvPortrait.matches){lit.cl
 function litRequest(){if(!litFrame)litFrame=requestAnimationFrame(litReveal)}
 ['scroll','resize','pageshow'].forEach(e=>window.addEventListener(e,litRequest,{passive:true}));window.visualViewport?.addEventListener('resize',litRequest,{passive:true});nvMotion.addEventListener?.('change',litRequest);nvPortrait.addEventListener?.('change',litRequest);litRender();litRequest();
 
-syncMobile();syncEffects();
+const translations={
+'EXPLORE NOVAVERSE':'EXPLORA NOVAVERSE','HOME':'INICIO','UNIVERSE':'UNIVERSO','BOOKS':'LIBROS','CHARACTERS':'PERSONAJES','SOUNDTRACK':'BANDA SONORA','GAMES & TRIVIA':'JUEGOS Y TRIVIA',"RULO'S GADGET HOUSE":'LA CASA DE INVENTOS DE RULO','MORE TO COME…':'MUCHO MÁS POR VENIR…','COMING SOON':'PRÓXIMAMENTE','THERE’S A WORLD BEYOND THE SKY.':'HAY UN MUNDO MÁS ALLÁ DEL CIELO.','WELCOME TO THE':'BIENVENIDOS AL'};
+const messages={'Meet the characters soon.':'Pronto conocerás a los personajes.','The NovaVerse original soundtrack is coming soon.':'La banda sonora original de NovaVerse llegará pronto.','Games and challenges are coming soon.':'Pronto llegarán juegos y desafíos.','Rulo’s gadgets are coming soon.':'Pronto llegarán los inventos de Rulo.','The AtencIA™ App is coming soon.':'AtencIA™ App llegará pronto.','More discoveries await.':'Te esperan más descubrimientos.'};
+const labels=[...root.querySelectorAll('#nvDrawer h2,#nvDrawer > button:not(#nvLanguage),.nv-grid button,.nv-soon,.nv-tagline,.nv-archipelago-kicker')].map(el=>[el,el.textContent,el.dataset.nvMessage]);
+function setSiteLanguage(value){
+ const lang=value==='es'?'es':'en',es=lang==='es';root.lang=lang;save('nvSiteLang',lang);save('nvUniverseLang',lang);save('nvLiteraryLang',lang);
+ labels.forEach(([el,original,msg])=>{el.textContent=es?(translations[original]||original):original;if(msg)el.dataset.nvMessage=es?(messages[msg]||msg):msg});
+ root.querySelector('.nv-archipelago-copy').innerHTML=es?'Un lugar donde lo imposible y lo posible coexisten.<br>Todo comenzó con un evento celestial…<br>que cambiaría a la humanidad para siempre.':'A place where the impossible and the possible coexist.<br>Everything began with a celestial event…<br>one that would change humanity forever.';
+ root.querySelector('.nv-archipelago-invite').innerHTML=es?'TOMA MI MANO.<br>NO TENGAS MIEDO…':'TAKE MY HAND.<br>DON’T BE AFRAID…';
+ root.querySelector('.nv-archipelago-motto').innerHTML=es?'HAY UN MUNDO<br>MÁS ALLÁ DEL CIELO':'THERE’S A WORLD<br>BEYOND THE SKY';
+ document.querySelector('#nvArchipelagoTitle span').textContent=es?'ARCHIPIÉLAGO':'ARCHIPELAGO';
+ feedback.textContent=es?'La aventura apenas comienza.':'The adventure is just beginning.';
+ languageOptions.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvLang===lang)));
+ nvuLang=litLang=lang;nvuRender();litRender();
+ window.dispatchEvent(new CustomEvent('nv:language',{detail:lang}));
+}
+languageOptions.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setSiteLanguage(b.dataset.nvLang);languageOptions.hidden=true;languageBtn.setAttribute('aria-expanded','false');closeDrawer(true);effect()}));
+window.addEventListener('nv:institute-language',e=>setSiteLanguage(e.detail));
+setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
+syncMobile();
 })();
-</script><script src="institute.js?v=021"></script></body></html>
+</script><script src="institute.js?v=022"></script></body></html>
