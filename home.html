@@ -258,8 +258,8 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 }
 .nv-hero-divider{height:3px;margin:0 0 12px;background:linear-gradient(90deg,transparent,#138bff 17%,#97edff 49%,white 50%,#97edff 51%,#138bff 83%,transparent);box-shadow:0 3px 13px #007bff}
 @media(max-width:900px) and (orientation:portrait){.nv-content{margin-top:calc(40px - var(--nv-fold-overlap))}.nv-hero-divider{margin-bottom:calc(7px + var(--nv-air,0px)*.65)}}
-</style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
-<section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button></section>
+</style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="images/app/apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="NovaVerse"><style>.nv-entry-actions{display:grid;gap:16px;width:min(86vw,340px);text-align:center}.nv-entry-actions .enter-button{width:100%;box-sizing:border-box;min-height:48px}.nv-entry-actions [hidden]{display:none!important}#nvInstallHelp{color:#d4eaff;font:14px/1.5 system-ui,sans-serif;padding:8px}#nvInstallHelp button{color:#bceaff;background:none;border:0;text-decoration:underline;padding:12px;cursor:pointer}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
+<section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
 <div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>AtencIA™<br>App</span><span>MORE TO<br>COME...</span></div>
 <div class="soon">COMING SOON</div><button class="music" id="toggle" type="button">♪ MUSIC OFF</button></main>
@@ -654,4 +654,19 @@ window.addEventListener('nv:institute-language',e=>setSiteLanguage(e.detail));
 setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
-</script><script src="institute.js?v=022"></script></body></html>
+</script><script src="institute.js?v=022"></script><script>
+(()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let promptEvent;
+const installed=()=>standalone.matches||navigator.standalone===true;
+const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
+const es=()=>{try{return localStorage.getItem('nvSiteLang')==='es'}catch{return false}};
+b.textContent=es()?'AÑADIR A INICIO':'ADD TO HOME SCREEN';
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;sync()});
+window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true;help.hidden=true});
+standalone.addEventListener?.('change',sync);
+enter.addEventListener('click',()=>{b.hidden=true;help.hidden=true});
+b.addEventListener('click',async()=>{if(promptEvent){const p=promptEvent;promptEvent=null;try{await p.prompt();await p.userChoice}catch{}sync();return}
+const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+help.textContent=apple?(es()?'En Safari, toca Compartir (↑), luego Añadir a pantalla de inicio y confirma Añadir.':'In Safari, tap Share (↑), then Add to Home Screen and confirm Add.'):(es()?'Abre el menú del navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio.':'Open your browser menu and choose Install app or Add to Home screen.');help.hidden=false});
+sync();
+})();
+</script></body></html>
