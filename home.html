@@ -6,11 +6,11 @@
 <meta property="og:title" content="NovaVerse Saga — There's a world beyond the sky">
 <meta property="og:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
 <meta property="og:url" content="https://novaversesaga.com/home.html">
-<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v2.webp">
+<meta property="og:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v3.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NovaVerse Saga">
 <meta name="twitter:description" content="Discover NovaVerse Saga, an expanding science-fiction literary universe created by Dr. William J. Atencio González. Books, characters and new experiences are coming soon.">
-<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v2.webp">
+<meta name="twitter:image" content="https://novaversesaga.com/images/novaverse-mobile-master-v3.png">
 
 <script>if(new URLSearchParams(location.search).get('intro')==='1'){document.documentElement.classList.add('nv-intro-open')}</script>
 <style>
@@ -48,7 +48,7 @@ body{display:block;color:#edfaff}
 .nv-drawer{position:absolute;z-index:5;top:calc(64px + env(safe-area-inset-top,0px));left:12px;width:min(300px,calc(100% - 24px));padding:15px;border:1px solid #57cfff;border-radius:12px;background:rgba(4,20,43,.32);box-shadow:0 0 28px #078cff66;isolation:isolate}
 .nv-drawer{max-height:calc(100% - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
 /* NV-008: explicit art-aligned frosted glass, even when Safari backdrop rendering fails. */
-.nv-drawer::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px;pointer-events:none;background-image:linear-gradient(180deg,rgba(4,20,43,.48),rgba(4,20,43,.55)),url("images/novaverse-mobile-master-v2.webp");background-size:100% 100%,min(100vw,650px) auto;background-position:center, -12px calc(-64px - env(safe-area-inset-top,0px));background-repeat:no-repeat;filter:blur(8px);opacity:.95}
+.nv-drawer::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px;pointer-events:none;background-image:linear-gradient(180deg,rgba(4,20,43,.48),rgba(4,20,43,.55)),url("images/novaverse-mobile-master-v3.png");background-size:100% 100%,min(100vw,650px) auto;background-position:center, -12px calc(-64px - env(safe-area-inset-top,0px));background-repeat:no-repeat;filter:blur(8px);opacity:.95}
 .nv-drawer button,.nv-drawer h2{text-shadow:0 1px 4px #000,0 0 8px #001024}
 .nv-drawer h2{font:700 14px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.16em;color:#bcefff;margin:0 0 8px;text-shadow:0 0 10px #39cfff77}
 .nv-drawer button{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;border-bottom:1px solid #4d8dba44;color:#effaff;font:600 13px/1.4 "Orbitron","Eurostile","Avenir Next",system-ui,sans-serif;letter-spacing:.065em;padding:8px 4px;cursor:pointer}
@@ -61,8 +61,8 @@ body{display:block;color:#edfaff}
 /* Art-directed mobile composition: use the original approved portrait,
    not the flattened reference poster, so every control stays interactive. */
 @media (max-width:900px) and (orientation:portrait){
-.nv-mobile{max-width:650px;background:#020817 url('images/novaverse-mobile-master-v2.webp') center bottom/100% auto no-repeat}
-.nv-hero{aspect-ratio:1024/1536;background:#020817;overflow:hidden}
+.nv-mobile{max-width:650px;background:#020817 url('images/novaverse-mobile-master-v3.png') center bottom/100% auto no-repeat}
+.nv-hero{aspect-ratio:1086/1448;background:#020817;overflow:hidden}
 .nv-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
 .nv-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 19% 29%,#36b7ff25,transparent 21%),linear-gradient(0deg,#020817 0%,transparent 12%);animation:nv-atmosphere 7s ease-in-out infinite}
 @keyframes nv-atmosphere{50%{opacity:.45}}
@@ -97,14 +97,14 @@ body{display:block;color:#edfaff}
     background:#020817;
   }
   .nv-hero{aspect-ratio:auto;min-height:0;overflow:visible;background:none}
-  /* NV-004: size the actual 2:3 artwork by viewport width, letting the institute move down naturally. No cropping, distortion or side bars. */
+  /* NV-004: size the actual 3:4 artwork by viewport width, letting the institute move down naturally. No cropping, distortion or side bars. */
   .nv-hero picture{position:relative;inset:auto;display:block;width:100%;height:auto!important;overflow:hidden;background:#020817;isolation:isolate}
   .nv-hero picture:before{content:none}
   .nv-art{position:relative;inset:auto;z-index:1;display:block;width:100%;height:auto;max-width:none;object-fit:contain;object-position:50% 50%}
   .nv-hero:after{z-index:2;background:linear-gradient(0deg,#020817 0%,transparent 5%);animation:none}
   /* NV-010: guarantee a visible upward offset even on Safari with changing browser chrome; preserve full-width artwork. */
   .nv-content{
-    --nv-fold-overlap:clamp(64px,calc(min(150vw,975px) + 210px + max(8px,env(safe-area-inset-bottom,0px)) - 100svh),112px);
+    --nv-fold-overlap:clamp(64px,calc(min(133.333vw,866.667px) + 210px + max(8px,env(safe-area-inset-bottom,0px)) - 100svh),112px);
     margin:calc(0px - var(--nv-fold-overlap)) 0 0;
     padding:0 10px;z-index:2;min-width:0;
     background:linear-gradient(180deg,#02081722 0%,#020817eb 44px,#051126 55%,#020817);
@@ -238,7 +238,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 /* NV-017: redistribute the opening composition, preserving the approved artwork. */
 @media (max-width:900px) and (orientation:portrait){
   .nv-first-screen{
-    --nv-air:clamp(0px,calc((100svh - min(150vw,975px) - 104px)*.18),6px);
+    --nv-air:clamp(0px,calc((100svh - min(133.333vw,866.667px) - 104px)*.18),6px);
     padding-top:calc(8px + var(--nv-air)*1.5);
     padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
     align-content:center;
@@ -257,7 +257,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
   .nv-tagline{margin-top:calc(5px + var(--nv-air)*.8)}
 }
 .nv-hero-divider{height:3px;margin:0 0 12px;background:linear-gradient(90deg,transparent,#138bff 17%,#97edff 49%,white 50%,#97edff 51%,#138bff 83%,transparent);box-shadow:0 3px 13px #007bff}
-@media(max-width:900px) and (orientation:portrait){.nv-content{margin-top:calc(40px - var(--nv-fold-overlap))}.nv-hero-divider{margin-bottom:calc(7px + var(--nv-air,0px)*.65)}}
+@media(max-width:900px) and (orientation:portrait){.nv-content{margin-top:0}.nv-hero-divider{margin-bottom:calc(7px + var(--nv-air,0px)*.65)}}
 </style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="images/app/apple-touch-icon-v4.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="NovaVerse"><style>.nv-entry-actions{display:grid;gap:16px;width:min(86vw,340px);text-align:center}.nv-entry-actions .enter-button{width:100%;box-sizing:border-box;min-height:48px}.nv-entry-actions [hidden]{display:none!important}#nvInstallHelp{color:#d4eaff;font:14px/1.5 system-ui,sans-serif;padding:8px}#nvInstallHelp button{color:#bceaff;background:none;border:0;text-decoration:underline;padding:12px;cursor:pointer}</style><style>#nvInstallHelp{max-height:55dvh;overflow:auto;border:1px solid #5fdcff66;border-radius:16px;background:#071526;padding:12px}#nvInstallHelp p{margin:8px 0}#nvInstallHelp strong{display:block;color:#bceaff}.nv-quick-icon{width:48px;height:48px;border-radius:11px}.nv-quick-visual{position:relative;display:flex;justify-content:space-between;width:156px;margin:8px auto}.nv-quick-phone{width:62px;height:84px;border:1px solid #79b7d9;border-radius:9px;background:radial-gradient(circle,#5a8ba9 2px,transparent 3px) 5px 8px/13px 15px}.nv-quick-phone span{display:block;background:#071526;margin:56px 3px 0}.nv-quick-visual img{position:absolute;width:22px;height:22px;border-radius:5px;top:36px;left:113px;animation:nvQuickMove 3s ease-in-out infinite}@keyframes nvQuickMove{0%,20%{transform:translateX(0)}65%,100%{transform:translateX(-93px)}}@media(prefers-reduced-motion:reduce){.nv-quick-visual img{animation:none;transform:translateX(-93px)}}</style><style>#nvEntryLang{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;display:flex;gap:6px}#nvEntryLang[hidden]{display:none}#nvEntryLang button{border:1px solid #5fdcff55;border-radius:20px;background:#071526;color:#d4eaff;padding:10px;font:12px system-ui;cursor:pointer}#nvEntryLang button[aria-pressed=true]{border-color:#5fdcff;box-shadow:0 0 8px #5fdcff66}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div id="nvEntryLang" aria-label="Language / Idioma"><button type="button" data-entry-lang="en" aria-label="English">🇺🇸 EN</button><button type="button" data-entry-lang="es" aria-label="Español">🇪🇸 ES</button></div><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -267,7 +267,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <main class="nv-mobile" aria-label="NovaVerse mobile experience">
 <div class="nv-first-screen">
 <div class="nv-hero">
-<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master-v2.webp"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="1024" height="1536" fetchpriority="high"></picture>
+<picture style="display:block;height:100%"><source media="(max-width:900px) and (orientation:portrait)" srcset="images/novaverse-mobile-master-v3.png"><img class="nv-art" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="NovaVerse: an expanding science fiction universe. An ensemble of characters above the Astérios Institute, surrounded by planets, portals and stars." width="1086" height="1448" fetchpriority="high"></picture>
 <div class="nv-top">
 <button type="button" class="nv-icon" id="nvMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="nvDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button type="button" class="nv-icon" id="nvMusic" aria-label="Turn music on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/><path id="nvMuteLine" d="M3 3l18 18"/></svg></button>
