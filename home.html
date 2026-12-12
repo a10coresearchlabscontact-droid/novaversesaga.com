@@ -670,18 +670,16 @@ help.replaceChildren();help.hidden=false;
 const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;help.append(e);return e};
 const img=document.createElement('img');img.src='images/app/apple-touch-icon-v4.png';img.alt='NovaVerse';img.className='nv-quick-icon';help.append(img);
 add('strong','NovaVerse Quick Access™');
-add('p',t('Your universe. One tap away.','Tu universo. A un solo toque.'));
-add('p',apple?t('1. In Safari, tap Share (↑), then Add to Home Screen and confirm Add.','1. En Safari, toca Compartir (↑), Añadir a pantalla de inicio y confirma Añadir.'):t('1. Open your browser menu and choose Install app or Add to Home screen.','1. Abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.'));
-if(promptEvent){const install=add('button',t('INSTALL NOW','INSTALAR AHORA'));install.type='button';install.onclick=async()=>{const p=promptEvent;promptEvent=null;try{await p.prompt();await p.userChoice}catch{}sync()}}
-const visual=document.createElement('div');visual.className='nv-quick-visual';visual.setAttribute('aria-hidden','true');visual.innerHTML='<div class="nv-quick-phone"><span>1</span></div><div class="nv-quick-phone"><span>2+</span></div><img src="images/app/apple-touch-icon-v4.png" alt="">';help.append(visual);
-add('p',apple?t('2. Find NovaVerse, hold its icon and drag it to the first Home Screen or Dock.','2. Busca NovaVerse, mantén pulsado el icono y arrástralo a la primera pantalla o al Dock.'):t('2. Find NovaVerse, hold its icon and drag it to your first Home Screen if your launcher allows it.','2. Busca NovaVerse, mantén pulsado el icono y arrástralo a la primera pantalla si tu lanzador lo permite.'));
-const done=add('button',t('GOT IT','ENTENDIDO'));done.type='button';done.onclick=close;done.focus({preventScroll:true});
+add('p',apple?t('Tap Share (↑) in Safari.','Toca Compartir (↑) en Safari.'):t('Open your browser menu (⋮).','Abre el menú del navegador (⋮).'));
+add('p',apple?t('Choose Add to Home Screen, then Add.','Elige Añadir a pantalla de inicio y luego Añadir.'):t('Choose Install app or Add to Home screen.','Elige Instalar aplicación o Añadir a pantalla de inicio.'));
+const done=add('button',t('GO FOR IT!','¡VAMOS!'));done.type='button';done.onclick=close;done.focus({preventScroll:true});
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;sync()});
-window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true});
+window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true;help.hidden=true});
 standalone.addEventListener?.('change',sync);
 enter.addEventListener('click',()=>{b.hidden=true;help.hidden=true;selector.hidden=true});
-b.addEventListener('click',guide);
+b.addEventListener('click',async()=>{if(installed())return;if(!promptEvent){guide();return}const p=promptEvent;promptEvent=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'){help.hidden=true;return}}catch{guide()}finally{sync()}});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!help.hidden)close()});
 sync();
 })();
