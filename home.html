@@ -655,7 +655,7 @@ setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
 </script><script src="institute.js?v=022"></script><script>
-(()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent;
+(()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent,chosenDevice=null;
 const installed=()=>standalone.matches||navigator.standalone===true;
 const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
 const es=()=>{try{return localStorage.getItem('nvSiteLang')==='es'}catch{return false}};
@@ -664,22 +664,33 @@ const selector=document.getElementById('nvEntryLang'),skip=document.getElementBy
 function entryLabels(){document.documentElement.lang=es()?'es':'en';enter.textContent=t('ENTER NOVAVERSE','ENTRAR A NOVAVERSE');b.textContent=t('ADD TO HOME SCREEN','AÑADIR A INICIO');skip.textContent=t('Skip intro','Omitir introducción');selector.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.entryLang===(es()?'es':'en'))));if(!help.hidden)guide()}
 selector.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{try{localStorage.setItem('nvSiteLang',x.dataset.entryLang)}catch{}window.dispatchEvent(new CustomEvent('nv:entry-language',{detail:x.dataset.entryLang}));entryLabels()}));
 window.addEventListener('nv:language',entryLabels);entryLabels();
-const close=()=>{help.hidden=true;b.focus()};
+const close=()=>{help.hidden=true;chosenDevice=null;b.focus()};
 function guide(){
 help.replaceChildren();help.hidden=false;
 const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;help.append(e);return e};
 const img=document.createElement('img');img.src='images/app/apple-touch-icon-v4.png';img.alt='NovaVerse';img.className='nv-quick-icon';help.append(img);
 add('strong','NovaVerse Quick Access™');
-add('p',apple?t('Tap Share (↑) in Safari.','Toca Compartir (↑) en Safari.'):t('Open your browser menu (⋮).','Abre el menú del navegador (⋮).'));
-add('p',apple?t('Choose Add to Home Screen, then Add.','Elige Añadir a pantalla de inicio y luego Añadir.'):t('Choose Install app or Add to Home screen.','Elige Instalar aplicación o Añadir a pantalla de inicio.'));
+if(!chosenDevice){
+add('p',t('Choose your device','Selecciona tu dispositivo'));
+for(const [device,label] of [['ios','iPhone'],['android','Android']]){const btn=add('button',label);btn.type='button';btn.onclick=async()=>{chosenDevice=device;if(device==='android'&&promptEvent){const p=promptEvent;promptEvent=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'){close();return}}catch{}finally{sync()}}guide()}}
+return;
+}
+if(chosenDevice==='ios'){
+add('p',t('1. In Safari, tap the three-line menu next to the address bar, then Share. If Share is already visible, tap it directly.','1. En Safari, toca las tres rayitas junto a la dirección y luego Compartir. Si Compartir ya está visible, tócalo directamente.'));
+add('p',t('2. Swipe up in the Share panel and select Add to Home Screen.','2. Desliza hacia arriba el panel de Compartir y selecciona Añadir a pantalla de inicio.'));
+add('p',t('3. Tap Add.','3. Pulsa Añadir.'));
+}else{
+add('p',t('1. In Chrome, tap the three-dot menu (⋮).','1. En Chrome, toca el menú de tres puntos (⋮).'));
+add('p',t('2. Choose Install app or Add to Home screen and confirm.','2. Elige Instalar aplicación o Añadir a pantalla de inicio y confirma.'));
+}
+const back=add('button',t('CHANGE DEVICE','CAMBIAR DISPOSITIVO'));back.type='button';back.onclick=()=>{chosenDevice=null;guide()};
 const done=add('button',t('GO FOR IT!','¡VAMOS!'));done.type='button';done.onclick=close;done.focus({preventScroll:true});
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;sync()});
 window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true;help.hidden=true});
 standalone.addEventListener?.('change',sync);
 enter.addEventListener('click',()=>{b.hidden=true;help.hidden=true;selector.hidden=true});
-b.addEventListener('click',async()=>{if(installed())return;if(!promptEvent){guide();return}const p=promptEvent;promptEvent=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'){help.hidden=true;return}}catch{guide()}finally{sync()}});
-
+b.addEventListener('click',()=>{if(!installed()){chosenDevice=null;guide()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!help.hidden)close()});
 sync();
 })();
