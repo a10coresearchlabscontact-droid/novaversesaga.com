@@ -256,6 +256,8 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
   .nv-feedback{margin-top:calc(3px + var(--nv-air));font-size:10px;line-height:1.35}
   .nv-tagline{margin-top:calc(5px + var(--nv-air)*.8)}
 }
+.nv-hero-divider{height:3px;margin:0 0 12px;background:linear-gradient(90deg,transparent,#138bff 17%,#97edff 49%,white 50%,#97edff 51%,#138bff 83%,transparent);box-shadow:0 3px 13px #007bff}
+@media(max-width:900px) and (orientation:portrait){.nv-content{margin-top:calc(40px - var(--nv-fold-overlap))}.nv-hero-divider{margin-bottom:calc(7px + var(--nv-air,0px)*.65)}}
 </style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -282,8 +284,8 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <button type="button" data-nv-label="More" data-nv-message="More discoveries await.">MORE TO COME…</button>
 <button type="button" id="nvLanguage" aria-expanded="false" aria-controls="nvLanguageOptions">LANGUAGE / IDIOMA</button><div id="nvLanguageOptions" hidden role="group" aria-label="Language / Idioma"><button type="button" data-nv-lang="en" lang="en" aria-pressed="true"><span aria-hidden="true">🇺🇸</span> English</button><button type="button" data-nv-lang="es" lang="es" aria-pressed="false"><span aria-hidden="true">🇪🇸</span> Español</button></div></nav>
 </div>
-<section class="nv-content" aria-label="Coming soon">
-<h1 class="nv-soon">COMING SOON</h1>
+<section class="nv-content" aria-label="NovaVerse">
+<div class="nv-hero-divider" aria-hidden="true"></div>
 <nav class="nv-grid" aria-label="Upcoming experiences"><button type="button" class="nv-tile" data-nv-universe>UNIVERSE</button>
 <button type="button" class="nv-tile" data-nv-books>BOOKS</button>
 <button type="button" class="nv-tile" data-nv-label="Characters" data-nv-message="Meet the characters soon.">CHARACTERS</button>
@@ -634,7 +636,7 @@ function litRequest(){if(!litFrame)litFrame=requestAnimationFrame(litReveal)}
 const translations={
 'EXPLORE NOVAVERSE':'EXPLORA NOVAVERSE','HOME':'INICIO','UNIVERSE':'UNIVERSO','BOOKS':'LIBROS','CHARACTERS':'PERSONAJES','SOUNDTRACK':'BANDA SONORA','GAMES & TRIVIA':'JUEGOS Y TRIVIA',"RULO'S GADGET HOUSE":'LA CASA DE INVENTOS DE RULO','MORE TO COME…':'MUCHO MÁS POR VENIR…','COMING SOON':'PRÓXIMAMENTE','THERE’S A WORLD BEYOND THE SKY.':'HAY UN MUNDO MÁS ALLÁ DEL CIELO.','WELCOME TO THE':'BIENVENIDOS AL'};
 const messages={'Meet the characters soon.':'Pronto conocerás a los personajes.','The NovaVerse original soundtrack is coming soon.':'La banda sonora original de NovaVerse llegará pronto.','Games and challenges are coming soon.':'Pronto llegarán juegos y desafíos.','Rulo’s gadgets are coming soon.':'Pronto llegarán los inventos de Rulo.','The AtencIA™ App is coming soon.':'AtencIA™ App llegará pronto.','More discoveries await.':'Te esperan más descubrimientos.'};
-const labels=[...root.querySelectorAll('#nvDrawer h2,#nvDrawer > button:not(#nvLanguage),.nv-grid button,.nv-soon,.nv-tagline,.nv-archipelago-kicker')].map(el=>[el,el.textContent,el.dataset.nvMessage]);
+const labels=[...root.querySelectorAll('#nvDrawer h2,#nvDrawer > button:not(#nvLanguage),.nv-grid button,.nv-tagline,.nv-archipelago-kicker')].map(el=>[el,el.textContent,el.dataset.nvMessage]);
 function setSiteLanguage(value){
  const lang=value==='es'?'es':'en',es=lang==='es';root.lang=lang;save('nvSiteLang',lang);save('nvUniverseLang',lang);save('nvLiteraryLang',lang);
  labels.forEach(([el,original,msg])=>{el.textContent=es?(translations[original]||original):original;if(msg)el.dataset.nvMessage=es?(messages[msg]||msg):msg});
