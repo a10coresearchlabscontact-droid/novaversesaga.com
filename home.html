@@ -258,7 +258,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 }
 .nv-hero-divider{height:3px;margin:0 0 12px;background:linear-gradient(90deg,transparent,#138bff 17%,#97edff 49%,white 50%,#97edff 51%,#138bff 83%,transparent);box-shadow:0 3px 13px #007bff}
 @media(max-width:900px) and (orientation:portrait){.nv-content{margin-top:calc(40px - var(--nv-fold-overlap))}.nv-hero-divider{margin-bottom:calc(7px + var(--nv-air,0px)*.65)}}
-</style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="images/app/apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="NovaVerse"><style>.nv-entry-actions{display:grid;gap:16px;width:min(86vw,340px);text-align:center}.nv-entry-actions .enter-button{width:100%;box-sizing:border-box;min-height:48px}.nv-entry-actions [hidden]{display:none!important}#nvInstallHelp{color:#d4eaff;font:14px/1.5 system-ui,sans-serif;padding:8px}#nvInstallHelp button{color:#bceaff;background:none;border:0;text-decoration:underline;padding:12px;cursor:pointer}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
+</style><link rel="stylesheet" href="institute.css?v=019"><style>@media(max-width:900px) and (orientation:portrait){.nvi-crest{width:116px;max-width:34%;height:auto}.nvi-dubs-host{margin-bottom:10px}.nvi-dubs-host[hidden]{display:none!important}.nvi-dubs-host .nvi-copy{margin-bottom:0}.nvi-dubs-host .nvi-title{color:#a7defe}#nviWelcome{margin-top:10px}.nvi-dubs-host video{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px;object-fit:contain;background:#000}.nvi-dubs-host video[hidden]{display:none}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="images/app/apple-touch-icon.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="NovaVerse"><style>.nv-entry-actions{display:grid;gap:16px;width:min(86vw,340px);text-align:center}.nv-entry-actions .enter-button{width:100%;box-sizing:border-box;min-height:48px}.nv-entry-actions [hidden]{display:none!important}#nvInstallHelp{color:#d4eaff;font:14px/1.5 system-ui,sans-serif;padding:8px}#nvInstallHelp button{color:#bceaff;background:none;border:0;text-decoration:underline;padding:12px;cursor:pointer}</style><style>#nvInstallHelp{max-height:55dvh;overflow:auto;border:1px solid #5fdcff66;border-radius:16px;background:#071526;padding:12px}#nvInstallHelp p{margin:8px 0}#nvInstallHelp strong{display:block;color:#bceaff}.nv-quick-icon{width:48px;height:48px;border-radius:11px}.nv-quick-visual{position:relative;display:flex;justify-content:space-between;width:156px;margin:8px auto}.nv-quick-phone{width:62px;height:84px;border:1px solid #79b7d9;border-radius:9px;background:radial-gradient(circle,#5a8ba9 2px,transparent 3px) 5px 8px/13px 15px}.nv-quick-phone span{display:block;background:#071526;margin:56px 3px 0}.nv-quick-visual img{position:absolute;width:22px;height:22px;border-radius:5px;top:36px;left:113px;animation:nvQuickMove 3s ease-in-out infinite}@keyframes nvQuickMove{0%,20%{transform:translateX(0)}65%,100%{transform:translateX(-93px)}}@media(prefers-reduced-motion:reduce){.nv-quick-visual img{animation:none;transform:translateX(-93px)}}</style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
 <div class="menu" aria-label="Future navigation"><span>HOME</span><span>UNIVERSE</span><span>BOOKS</span><span>CHARACTERS</span><span>MUSIC</span><span>GAMES &amp;<br>TRIVIA</span><span>RULO'S<br>GADGET HOUSE</span><span>AtencIA™<br>App</span><span>MORE TO<br>COME...</span></div>
@@ -655,18 +655,31 @@ setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
 </script><script src="institute.js?v=022"></script><script>
-(()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let promptEvent;
+(()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent;
 const installed=()=>standalone.matches||navigator.standalone===true;
 const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
 const es=()=>{try{return localStorage.getItem('nvSiteLang')==='es'}catch{return false}};
-b.textContent=es()?'AÑADIR A INICIO':'ADD TO HOME SCREEN';
+const t=(en,sp)=>es()?sp:en;
+b.textContent=t('ADD TO HOME SCREEN','AÑADIR A INICIO');
+const close=()=>{help.hidden=true;b.focus()};
+function guide(){
+help.replaceChildren();help.hidden=false;
+const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;help.append(e);return e};
+const img=document.createElement('img');img.src='images/app/apple-touch-icon.png';img.alt='NovaVerse';img.className='nv-quick-icon';help.append(img);
+add('strong','NovaVerse Quick Access™');
+add('p',t('Your universe. One tap away.','Tu universo. A un solo toque.'));
+add('p',apple?t('1. In Safari, tap Share (↑), then Add to Home Screen and confirm Add.','1. En Safari, toca Compartir (↑), Añadir a pantalla de inicio y confirma Añadir.'):t('1. Open your browser menu and choose Install app or Add to Home screen.','1. Abre el menú del navegador y elige Instalar aplicación o Añadir a pantalla de inicio.'));
+if(promptEvent){const install=add('button',t('INSTALL NOW','INSTALAR AHORA'));install.type='button';install.onclick=async()=>{const p=promptEvent;promptEvent=null;try{await p.prompt();await p.userChoice}catch{}sync()}}
+const visual=document.createElement('div');visual.className='nv-quick-visual';visual.setAttribute('aria-hidden','true');visual.innerHTML='<div class="nv-quick-phone"><span>1</span></div><div class="nv-quick-phone"><span>2+</span></div><img src="images/app/apple-touch-icon.png" alt="">';help.append(visual);
+add('p',apple?t('2. Find NovaVerse, hold its icon and drag it to the first Home Screen or Dock.','2. Busca NovaVerse, mantén pulsado el icono y arrástralo a la primera pantalla o al Dock.'):t('2. Find NovaVerse, hold its icon and drag it to your first Home Screen if your launcher allows it.','2. Busca NovaVerse, mantén pulsado el icono y arrástralo a la primera pantalla si tu lanzador lo permite.'));
+const done=add('button',t('GOT IT','ENTENDIDO'));done.type='button';done.onclick=close;done.focus({preventScroll:true});
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;sync()});
-window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true;help.hidden=true});
+window.addEventListener('appinstalled',()=>{promptEvent=null;b.hidden=true});
 standalone.addEventListener?.('change',sync);
 enter.addEventListener('click',()=>{b.hidden=true;help.hidden=true});
-b.addEventListener('click',async()=>{if(promptEvent){const p=promptEvent;promptEvent=null;try{await p.prompt();await p.userChoice}catch{}sync();return}
-const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-help.textContent=apple?(es()?'En Safari, toca Compartir (↑), luego Añadir a pantalla de inicio y confirma Añadir.':'In Safari, tap Share (↑), then Add to Home Screen and confirm Add.'):(es()?'Abre el menú del navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio.':'Open your browser menu and choose Install app or Add to Home screen.');help.hidden=false});
+b.addEventListener('click',guide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!help.hidden)close()});
 sync();
 })();
 </script></body></html>
