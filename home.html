@@ -331,7 +331,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <p class="nv-archipelago-invite">TAKE MY HAND.<br>DON’T BE AFRAID…</p>
 <p class="nv-archipelago-motto">THERE’S A WORLD<br>BEYOND THE SKY</p>
 </div>
-<h3 id="nvUniverseExplore" tabindex="-1" data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><span class="nv-archipelago-chevron" aria-hidden="true"></span>
+<h3 id="nvUniverseExplore" tabindex="-1" data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><button type="button" id="nvUniverseNext" aria-label="Explore the archipelago" style="display:block;margin:0 auto 17px;padding:0;width:44px;height:24px;background:none;border:0;cursor:pointer"><span class="nv-archipelago-chevron" style="margin:0 auto" aria-hidden="true"></span></button>
 <div class="nv-archipelago-grid" data-nv-reveal>
 <button class="nv-island" type="button" data-nv-island="asterios" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/asterios.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ASTÉRIOS</strong><span>Where it all began</span></button>
 <button class="nv-island" type="button" data-nv-island="anthera" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/anthera.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ANTHERA</strong><span>Where life evolved differently</span></button>
@@ -649,7 +649,9 @@ litDeck.addEventListener('pointerup',e=>{if(!litTouch||e.pointerId!==litTouch.id
 litDeck.addEventListener('pointercancel',()=>litTouch=null);
 litCovers.forEach(b=>b.addEventListener('click',()=>{if(performance.now()-litSwipedAt<300)return;const i=+b.dataset.litIndex;if(i!==litIndex)litSelect(i,false);litToggle()}));
 litDeck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();litSelect(litIndex+(e.key==='ArrowRight'?1:-1));litCovers[litIndex].focus()}});
-root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();nvuHeading.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});nvuHeading.focus({preventScroll:true})}));
+root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();requestAnimationFrame(()=>{window.scrollTo({top:Math.max(0,nvArchipelago.getBoundingClientRect().top+window.scrollY-(window.visualViewport?.offsetTop||0)),behavior:nvMotion.matches?'auto':'smooth'})})}));
+// NV-041: minimal Universe anchor; original scroll dissolve untouched.
+document.getElementById('nvUniverseNext').addEventListener('click',()=>{effect('open');nvuHeading.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'})});
 root.querySelectorAll('[data-nv-books]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();lit.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});document.getElementById('nvLitTitle').setAttribute('tabindex','-1');document.getElementById('nvLitTitle').focus({preventScroll:true})}));
 const litLayers=[...lit.querySelectorAll('[data-lit-reveal]')];let litFrame=0;
 function litReveal(){litFrame=0;if(nvMotion.matches||!nvPortrait.matches){lit.classList.remove('nv-scroll-active');return}const vh=window.visualViewport?.height||innerHeight,vt=window.visualViewport?.offsetTop||0,top=lit.getBoundingClientRect().top-vt,remaining=Math.max(0,document.documentElement.scrollHeight-(scrollY+vt+vh));litLayers.forEach(el=>{const o=nvScrollPhase(top+el.offsetTop,vh,remaining);el.style.setProperty('--nv-lit-opacity',o.toFixed(4));el.style.setProperty('--nv-lit-blur',((1-o)*7).toFixed(2)+'px');el.style.setProperty('--nv-lit-y',((1-o)*24).toFixed(2)+'px')});lit.classList.add('nv-scroll-active')}
