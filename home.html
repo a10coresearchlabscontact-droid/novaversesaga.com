@@ -601,7 +601,12 @@ function nvUpdateArchipelago(){
  const remaining=Math.max(0,document.documentElement.scrollHeight-(window.scrollY+viewportTop+vh));
  // offsetTop is relative to the positioned section and ignores animated transforms.
  nvRevealLayers.forEach(({el,blur,movement,scale},i)=>{
-  const opacity=i<2?1:nvScrollPhase(el.getBoundingClientRect().top-viewportTop,vh,remaining);
+  // NV-039: restore reversible scroll reveal using untransformed layout coordinates.
+  let layoutTop=0,node=el;
+  while(node&&node!==nvArchipelago){layoutTop+=node.offsetTop;node=node.offsetParent}
+  const first=document.getElementById('nvUniverseFirst');
+  const atOpening=first.getBoundingClientRect().top-viewportTop<=24;
+  const opacity=i<2&&atOpening?1:nvScrollPhase(sectionTop+layoutTop,vh,remaining);
   el.style.setProperty('--nv-reveal-opacity',opacity.toFixed(4));
   el.style.setProperty('--nv-reveal-blur',((1-opacity)*blur).toFixed(2)+'px');
   el.style.setProperty('--nv-reveal-y',((1-opacity)*movement).toFixed(2)+'px');
