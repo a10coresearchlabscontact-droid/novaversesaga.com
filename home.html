@@ -649,8 +649,8 @@ litDeck.addEventListener('pointerup',e=>{if(!litTouch||e.pointerId!==litTouch.id
 litDeck.addEventListener('pointercancel',()=>litTouch=null);
 litCovers.forEach(b=>b.addEventListener('click',()=>{if(performance.now()-litSwipedAt<300)return;const i=+b.dataset.litIndex;if(i!==litIndex)litSelect(i,false);litToggle()}));
 litDeck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();litSelect(litIndex+(e.key==='ArrowRight'?1:-1));litCovers[litIndex].focus()}});
-root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();requestAnimationFrame(()=>{window.scrollTo({top:Math.max(0,nvArchipelago.getBoundingClientRect().top+window.scrollY-(window.visualViewport?.offsetTop||0)),behavior:nvMotion.matches?'auto':'smooth'})})}));
-// NV-041: minimal Universe anchor; original scroll dissolve untouched.
+root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();requestAnimationFrame(()=>{window.scrollTo({top:Math.max(0,nvArchipelago.getBoundingClientRect().top+window.scrollY-(window.visualViewport?.offsetTop||0)-(window.visualViewport?.height||window.innerHeight)*.05),behavior:nvMotion.matches?'auto':'smooth'})})}));
+// NV-042: lower Universe framing by 5% of viewport; original scroll dissolve untouched.
 document.getElementById('nvUniverseNext').addEventListener('click',()=>{effect('open');nvuHeading.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'})});
 root.querySelectorAll('[data-nv-books]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();lit.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});document.getElementById('nvLitTitle').setAttribute('tabindex','-1');document.getElementById('nvLitTitle').focus({preventScroll:true})}));
 const litLayers=[...lit.querySelectorAll('[data-lit-reveal]')];let litFrame=0;
