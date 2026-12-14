@@ -155,9 +155,6 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 .nv-island span{display:block;margin:3px 2px 0;color:#e1ecf7;font:11px/1.3 system-ui,sans-serif}
 .nv-island[aria-pressed=true],.nv-island:focus-visible{border-color:#ffe1a0;box-shadow:0 0 16px #e8b95ca0,inset 0 0 12px #cc9b3744}
 .nv-island:active{transform:scale(.97)}
-.nv-universe-language{display:flex;justify-content:flex-end;gap:6px;max-width:480px;margin:12px auto 0}
-.nv-universe-language button{min-width:44px;min-height:44px;border:1px solid #8e7040;border-radius:5px;background:#081528;color:#e8cf9d;font:600 11px system-ui,sans-serif;cursor:pointer}
-.nv-universe-language button[aria-pressed=true]{border-color:#e8c581;background:#23354a}
 #nvUniverseExplore{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .nv-island-detail{max-width:480px;margin:10px auto 0;overflow:hidden;border:1px solid #b78d47;border-radius:9px;background:linear-gradient(155deg,#10253a,#040d1f);box-shadow:0 6px 22px #0005}
 .nv-island-detail[hidden],#nvIslandInstitute[hidden]{display:none!important}
@@ -367,6 +364,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <p class="nv-archipelago-invite">TAKE MY HAND.<br>DON’T BE AFRAID…</p>
 <p class="nv-archipelago-motto">THERE’S A WORLD<br>BEYOND THE SKY</p>
 </div>
+<!-- NV-043: global language selector only -->
 <h3 id="nvUniverseExplore" tabindex="-1" data-nv-reveal>EXPLORE THE ARCHIPELAGO</h3><button type="button" id="nvUniverseNext" aria-label="Explore the archipelago" style="display:block;margin:0 auto 17px;padding:0;width:44px;height:24px;background:none;border:0;cursor:pointer"><span class="nv-archipelago-chevron" style="margin:0 auto" aria-hidden="true"></span></button>
 <div class="nv-archipelago-grid" data-nv-reveal>
 <button class="nv-island" type="button" data-nv-island="asterios" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/asterios.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>ASTÉRIOS</strong><span>Where it all began</span></button>
@@ -374,7 +372,6 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <button class="nv-island" type="button" data-nv-island="aherion" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/aherion.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AHERION</strong><span>Where time obeys no rules</span></button>
 <button class="nv-island" type="button" data-nv-island="aqualith" aria-controls="nvIslandDetail" aria-pressed="false"><img src="images/asterios-mobile/aqualith.webp" alt="" width="640" height="209" loading="lazy" decoding="async"><strong>AQUALITH</strong><span>Where the ocean falls forever</span></button>
 </div>
-<div class="nv-universe-language" role="group" aria-label="Universe language"><button type="button" data-nvu-lang="en" aria-pressed="true">EN</button><button type="button" data-nvu-lang="es" aria-pressed="false">ES</button></div>
 <section id="nvIslandDetail" class="nv-island-detail" aria-labelledby="nvIslandTitle" hidden>
 <img id="nvIslandBanner" class="nv-island-banner" alt="" decoding="async" width="640" height="209">
 <div class="nv-island-info" aria-live="polite" aria-atomic="true"><p id="nvIslandLocation" class="nv-island-location"></p><h4 id="nvIslandTitle"></h4><p id="nvIslandDescription"></p></div>
@@ -560,7 +557,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)clos
 document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!menu.contains(e.target))closeDrawer()});
 const nvIslands=[...root.querySelectorAll('[data-nv-island]')];
 const nvuDetail=document.getElementById('nvIslandDetail'),nvuBanner=document.getElementById('nvIslandBanner'),nvuTitle=document.getElementById('nvIslandTitle'),nvuLocation=document.getElementById('nvIslandLocation'),nvuDescription=document.getElementById('nvIslandDescription'),nvuInstitute=document.getElementById('nvIslandInstitute'),nvuHeading=document.getElementById('nvUniverseExplore');
-const nvuLangs=[...root.querySelectorAll('[data-nvu-lang]')];
 let nvuLang=read('nvUniverseLang','en')==='es'?'es':'en',nvuSelected=null;
 const nvuData={
 asterios:{name:'ASTÉRIOS',image:'images/institute/campus.jpg',w:1000,h:690,en:['Where it all began','NORTH · ISLAND','The most peaceful island in the archipelago, with green forests, gentle hills, tranquil lagoons and welcoming coasts. Home of the Astérios Institute.'],es:['Donde todo comenzó','NORTE · ISLA','La isla más serena del archipiélago, con bosques verdes, colinas suaves, lagunas tranquilas y costas acogedoras. Hogar del Instituto Astérios.']},
@@ -572,7 +568,6 @@ function nvuRender(){
 const es=nvuLang==='es';
 nvuHeading.textContent=es?'EXPLORA EL ARCHIPIÉLAGO':'EXPLORE THE ARCHIPELAGO';
 nvuHeading.lang=nvuLang;
-nvuLangs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvuLang===nvuLang)));
 nvIslands.forEach(b=>{const k=b.dataset.nvIsland;b.lang=nvuLang;b.querySelector('span').textContent=nvuData[k][nvuLang][0];b.setAttribute('aria-pressed',String(k===nvuSelected));});
 if(!nvuSelected){nvuDetail.hidden=true;return;}
 const d=nvuData[nvuSelected],copy=d[nvuLang];
@@ -587,7 +582,6 @@ nvuSelected=button.dataset.nvIsland;nvuRender();effect('open');
 nvuDetail.classList.remove('nvu-reveal');void nvuDetail.offsetWidth;nvuDetail.classList.add('nvu-reveal');
 nvuDetail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }));
-nvuLangs.forEach(b=>b.addEventListener('click',()=>{setSiteLanguage(b.dataset.nvuLang);effect();}));
 nvuRender();
 // Same smoothstep opacity curve and coupled blur/movement/scale as desktop.
 // Mobile layers are stacked, so each layer's own position drives its phase.
