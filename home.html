@@ -283,7 +283,7 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 @media (max-width:900px) and (orientation:portrait){
  .nv-archipelago-view{background:#071529}
  .nv-archipelago-panel{margin-top:clamp(10px,5vw,34px)}
- .nv-archipelago-crest{mix-blend-mode:screen}
+ .nv-archipelago-crest{mix-blend-mode:screen;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 19%);mask-image:linear-gradient(to bottom,transparent 0%,#000 19%)} /* NV-045: feather crest top edge */
  .nv-archipelago-view:after{background:linear-gradient(180deg,#020817 0%,transparent 15%,transparent 64%,#071529 91%)}
  #nvUniverseNext{width:64px!important;height:44px!important}
  #nvUniverseNext .nv-archipelago-chevron{width:20px;height:20px;border-width:3px;border-color:#ffe2a0;filter:drop-shadow(0 0 6px #e9bd64);--nv-chevron-opacity:1}
