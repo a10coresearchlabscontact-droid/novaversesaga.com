@@ -397,6 +397,14 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 #nviAbout p{white-space:pre-line;font:15px/1.65 system-ui;margin:0 0 24px}
 #nviAboutClose{display:block;margin:0 auto;color:#f0d39b;border-color:#c8a76b}
 }
+</style><style>
+/* NV-058: expose explorer invitation at the foot of frame two. */
+@media(max-width:900px) and (orientation:portrait){
+#nvArchipelago .nv-archipelago-panel{padding-bottom:10px}
+#nvArchipelago #nvUniverseExplore{margin-top:10px;margin-bottom:2px;opacity:1;filter:none;transform:none}
+#nvArchipelago #nvUniverseNext{margin-bottom:8px!important;height:36px!important}
+#nvArchipelago .nv-archipelago-panel .nv-archipelago-copy{line-height:1.5}
+}
 </style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div id="nvEntryLang" aria-label="Language / Idioma"><button type="button" data-entry-lang="en" aria-label="English">🇺🇸 EN</button><button type="button" data-entry-lang="es" aria-label="Español">🇪🇸 ES</button></div><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
