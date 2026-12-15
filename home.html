@@ -389,6 +389,14 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 @keyframes nvPulse056{0%,6%,13%,25%,100%{box-shadow:0 0 0 0 transparent;border-color:#b78d47}3%,10%{box-shadow:0 0 18px 4px #ffd77a,inset 0 0 12px #ffe1a0;border-color:#fff4cf}}
 @media(prefers-reduced-motion:reduce){#nvExplorerFrame .nv-island{animation:none!important}}
 }
+</style><style>
+@media(max-width:900px) and (orientation:portrait){
+#nviWelcomeFrame{position:relative;min-height:100svh;box-sizing:border-box;background:#030b19;padding-bottom:24px}
+#nvInstitute #nviAbout{position:absolute;inset:0;transform:none;width:100%;max-width:none;max-height:100svh;overflow:auto;box-sizing:border-box;border:1px solid #c8a76b80;border-radius:0;background:rgba(5,17,34,.76);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:none;color:#f1f4fa;padding:clamp(24px,8vw,42px);text-align:left;z-index:20;overscroll-behavior:contain}
+#nviAbout h3{color:#f0d39b;text-align:center;font:700 23px Georgia,serif;margin:12px 0 24px}
+#nviAbout p{white-space:pre-line;font:15px/1.65 system-ui;margin:0 0 24px}
+#nviAboutClose{display:block;margin:0 auto;color:#f0d39b;border-color:#c8a76b}
+}
 </style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div id="nvEntryLang" aria-label="Language / Idioma"><button type="button" data-entry-lang="en" aria-label="English">🇺🇸 EN</button><button type="button" data-entry-lang="es" aria-label="Español">🇪🇸 ES</button></div><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -454,18 +462,18 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 </section><button type="button" id="nvExplorerNext" aria-label="Continue to Astérios Institute"><span class="nv-archipelago-chevron" aria-hidden="true"></span></button></div></section>
 
 <section class="nv-institute" id="nvInstitute" aria-labelledby="nviTitle" lang="en">
-<div class="nvi-scene" role="img" aria-label="Astérios Institute overlooking the Pacific"><span data-nvi="arrival">THE TEMPLE OF FUTURE FORMATION</span></div>
+<div id="nviWelcomeFrame"><div class="nvi-scene" role="img" aria-label="Astérios Institute overlooking the Pacific"><span data-nvi="arrival">THE TEMPLE OF FUTURE FORMATION</span></div>
 <div class="nvi-inner">
 <img class="nvi-crest" src="images/institute/official-crest.svg" alt="Astérios Institute" width="166" height="180" loading="lazy">
 <p class="nvi-kicker" data-nvi="welcome">WELCOME TO THE</p>
 <h2 class="nvi-title" id="nviTitle">ASTÉRIOS INSTITUTE</h2>
 <p class="nvi-motto" data-nvi="motto">The House of Those Who Dare</p>
 <button type="button" class="nvi-btn" id="nviExplore" data-nvi="explore" aria-expanded="false" aria-controls="nviAbout">EXPLORE ASTÉRIOS INSTITUTE</button>
-<div id="nviAbout" hidden><p data-nvi="about"></p><button type="button" id="nviAboutClose" data-nvi="closeAbout">CLOSE</button></div>
+<div id="nviAbout" role="dialog" aria-label="Astérios Institute" hidden><h3>ASTÉRIOS INSTITUTE</h3><p data-nvi="about"></p><button type="button" id="nviAboutClose" data-nvi="closeAbout">CLOSE</button></div>
 <p class="nvi-copy" data-nvi="intro">We do not prepare you for the world that exists, but for the one that is coming.</p>
 <div class="nvi-rule"></div>
 <button type="button" id="nviNext" class="nvi-next" aria-label="Continue to Dubs"><span class="nv-archipelago-chevron" aria-hidden="true"></span></button>
-<div class="nvi-panel nvi-dubs-host" id="nviDubsHost">
+</div><div class="nvi-panel nvi-dubs-host" id="nviDubsHost">
 <p class="nvi-kicker">DIGITAL UBIQUITOUS VALEMONT SYSTEM</p><h3 class="nvi-title">D.U.V.S.™</h3>
 <p class="nvi-copy" id="nviDubsLine" aria-live="polite">Ooooooh… a new arrival! I’m D.U.V.S. — Dubs, for friends.</p>
 </div>
@@ -787,7 +795,7 @@ window.addEventListener('nv:institute-language',e=>setSiteLanguage(e.detail));wi
 setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
-</script><script src="institute.js?v=053"></script><script>
+</script><script src="institute.js?v=057"></script><script>
 (()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent,chosenDevice=null;
 const installed=()=>standalone.matches||navigator.standalone===true;
 const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
