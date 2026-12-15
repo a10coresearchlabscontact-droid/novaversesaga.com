@@ -405,6 +405,21 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 #nvArchipelago #nvUniverseNext{margin-bottom:8px!important;height:36px!important}
 #nvArchipelago .nv-archipelago-panel .nv-archipelago-copy{line-height:1.5}
 }
+</style><style>
+/* NV-059: distribute available explorer space and restart pulse on entry. */
+@media(max-width:900px) and (orientation:portrait){
+#nvExplorerFrame{display:flex;flex-direction:column;min-height:calc(100svh - 48px);padding-bottom:12px}
+#nvExplorerFrame #nvIslandDetail:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}
+#nvExplorerFrame .nv-island-info{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin-top:0;padding:12px 15px;background:linear-gradient(#091628,#040d1d)}
+#nvExplorerFrame #nvExplorerNext{flex-shrink:0;margin:4px auto 12px}
+#nvExplorerFrame .nv-island{animation:none!important}
+#nvExplorerFrame.nv-pulse-running .nv-island{animation:nvPulse056 8s linear infinite!important;animation-delay:0s!important}
+#nvExplorerFrame.nv-pulse-running .nv-island:nth-child(2){animation-delay:2s!important}
+#nvExplorerFrame.nv-pulse-running .nv-island:nth-child(3){animation-delay:4s!important}
+#nvExplorerFrame.nv-pulse-running .nv-island:nth-child(4){animation-delay:6s!important}
+#nvUniverseExplore{cursor:pointer}
+@media(prefers-reduced-motion:reduce){#nvExplorerFrame.nv-pulse-running .nv-island{animation:none!important}}
+}
 </style></head><body><audio id="music" preload="none" aria-hidden="true"></audio><video id="nvStudioVideo" class="nv-media" playsinline webkit-playsinline muted preload="none" aria-hidden="true" hidden></video>
 <section class="nv-intro-screen" id="nvIntro" aria-label="NovaVerse introduction" hidden><div id="nvEntryLang" aria-label="Language / Idioma"><button type="button" data-entry-lang="en" aria-label="English">🇺🇸 EN</button><button type="button" data-entry-lang="es" aria-label="Español">🇪🇸 ES</button></div><div class="nv-entry-actions"><button type="button" id="enterButton" class="enter-button">ENTER NOVAVERSE</button><button type="button" id="nvInstall" class="enter-button" hidden>ADD TO HOME SCREEN</button><div id="nvInstallHelp" hidden role="status"></div></div></section>
 <button type="button" id="nvSkipIntro" class="nv-intro-skip" hidden>Skip intro</button><main class="stage" aria-label="NovaVerse illustrated universe">
@@ -775,7 +790,13 @@ litCovers.forEach(b=>b.addEventListener('click',()=>{if(performance.now()-litSwi
 litDeck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();litSelect(litIndex+(e.key==='ArrowRight'?1:-1));litCovers[litIndex].focus()}});
 root.querySelectorAll('[data-nv-universe]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();requestAnimationFrame(()=>{window.scrollTo({top:Math.max(0,nvArchipelago.getBoundingClientRect().top+window.scrollY-(window.visualViewport?.offsetTop||0)-(window.visualViewport?.height||window.innerHeight)*.05),behavior:nvMotion.matches?'auto':'smooth'})})}));
 // NV-042: lower Universe framing by 5% of viewport; original scroll dissolve untouched.
-document.getElementById('nvUniverseNext').addEventListener('click',()=>{effect('open');nvuHeading.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'})});
+const explorerFrame=document.getElementById('nvExplorerFrame');
+function restartIslandPulse(){explorerFrame.classList.remove('nv-pulse-running');void explorerFrame.offsetWidth;explorerFrame.classList.add('nv-pulse-running')}
+const exploreNext=document.getElementById('nvUniverseNext');
+function enterExplorer(){effect('open');nvuHeading.scrollIntoView({behavior:'auto',block:'start'});restartIslandPulse()}
+exploreNext.addEventListener('click',enterExplorer);
+nvuHeading.addEventListener('click',enterExplorer);nvuHeading.setAttribute('role','button');nvuHeading.tabIndex=0;nvuHeading.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enterExplorer()}});
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{if(entries[0].isIntersecting)restartIslandPulse();else explorerFrame.classList.remove('nv-pulse-running')},{threshold:.65}).observe(explorerFrame.querySelector('.nv-archipelago-grid'))}else restartIslandPulse();
 root.querySelectorAll('[data-nv-books]').forEach(b=>b.addEventListener('click',()=>{effect('open');if(drawer.contains(b))closeDrawer();lit.scrollIntoView({behavior:nvMotion.matches?'auto':'smooth',block:'start'});document.getElementById('nvLitTitle').setAttribute('tabindex','-1');document.getElementById('nvLitTitle').focus({preventScroll:true})}));
 const litLayers=[...lit.querySelectorAll('[data-lit-reveal]')];let litFrame=0;
 function litReveal(){litFrame=0;if(nvMotion.matches||!nvPortrait.matches){lit.classList.remove('nv-scroll-active');return}const vh=window.visualViewport?.height||innerHeight,vt=window.visualViewport?.offsetTop||0,top=lit.getBoundingClientRect().top-vt,remaining=Math.max(0,document.documentElement.scrollHeight-(scrollY+vt+vh));litLayers.forEach(el=>{const o=nvScrollPhase(top+el.offsetTop,vh,remaining);el.style.setProperty('--nv-lit-opacity',o.toFixed(4));el.style.setProperty('--nv-lit-blur',((1-o)*7).toFixed(2)+'px');el.style.setProperty('--nv-lit-y',((1-o)*24).toFixed(2)+'px')});lit.classList.add('nv-scroll-active')}
