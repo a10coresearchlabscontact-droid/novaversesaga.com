@@ -289,6 +289,10 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
  #nvUniverseNext .nv-archipelago-chevron{width:20px;height:20px;border-width:3px;border-color:#ffe2a0;filter:drop-shadow(0 0 6px #e9bd64);--nv-chevron-opacity:1}
  #nvArchipelago.nv-scroll-active #nvUniverseNext .nv-archipelago-chevron{opacity:1}
 }
+/* NV-051: lower only opening portrait content; preserve archipelago internal layout. */
+@media (max-width:900px) and (orientation:portrait){
+ .nv-first-screen{padding-top:calc(33px + var(--nv-air,0px)*1.5);min-height:calc(100svh + 25px);align-content:start}
+}
 /* NV-050: portrait archipelago only; preserve opening screen. */
 @media (max-width:900px) and (orientation:portrait){
  #nvArchipelago .nv-archipelago-view{background:#071529}
