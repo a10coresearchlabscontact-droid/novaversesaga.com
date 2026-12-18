@@ -60,3 +60,26 @@
 .nvi-encounter p{font:13px/1.6 system-ui;color:#d4e2ef}
 .nvi-count,.nvi-complete{font:700 12px/1.6 system-ui;letter-spacing:.07em;color:var(--group)}
 }
+
+/* NV-060 — mobile Dubs orientation, independent from the campus frame. */
+@media(max-width:900px) and (orientation:portrait), (max-width:1100px) and (max-height:600px) and (orientation:landscape) and (pointer:coarse){
+#nviDubsHost[data-stage=welcome]{max-width:720px;margin-inline:auto;scroll-margin-top:12px;background:radial-gradient(ellipse at 50% 20%,#0b3054 0%,#040c1b 70%);border-color:#3679ac88}
+#nviDubsFilm[hidden],#nviFilmPlay[hidden],#nviFilmVideo[hidden],#nviDubsLine[hidden],#nviFilmStatus[hidden]{display:none!important}
+#nviDubsFilm .nvi-dubs-transmission{display:inline-flex;align-items:center;gap:8px;color:#9ee9ff;letter-spacing:.17em;margin:12px 0 0}
+.nvi-dubs-transmission::before{content:"";width:7px;height:7px;background:#64dfff;border-radius:50%;box-shadow:0 0 12px #4ddaff;animation:nviDubsPulse 2s ease-in-out infinite}
+@keyframes nviDubsPulse{0%,100%{opacity:.5}50%{opacity:1;box-shadow:0 0 16px 3px #4ddaff}}
+#nviDubsFilm h4{font:700 clamp(27px,8vw,40px)/1.2 Georgia,serif;color:#f3dfb3;margin:8px 0}
+#nviDubsFilm .nvi-copy{max-width:380px;margin:8px auto 18px;font-size:14px}
+.nvi-film-screen{position:relative;max-width:640px;margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid #65cffd;border-radius:12px;box-shadow:0 0 22px #31aaff3d}
+.nvi-film-play{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:#08182b;color:#fff;cursor:pointer}
+.nvi-film-play img{display:block;width:100%;height:100%;object-fit:contain}
+.nvi-film-play::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#0009);pointer-events:none}
+.nvi-film-play-icon{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:54px;height:54px;border:1px solid #b5eaff;border-radius:50%;background:#051626bb;box-shadow:0 0 18px #45c7ff9c;font:22px system-ui;padding-left:3px}
+.nvi-film-play-label{position:absolute;z-index:1;bottom:10px;left:0;right:0;text-align:center;font:700 12px system-ui;letter-spacing:.14em;text-shadow:0 1px 6px #000}
+#nviFilmVideo{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.nvi-film-meta{font:11px/1.5 system-ui;color:#a6bacf;margin:10px auto 12px}
+#nviDubsHost .nvi-film-continue{border-color:#ad9364;background:transparent;color:#f1d8a7;letter-spacing:.06em;margin:12px auto 4px;min-height:44px}
+.nvi-film-play:focus-visible,.nvi-film-continue:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#nviWelcome{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){.nvi-dubs-transmission::before{animation:none}}
+}
