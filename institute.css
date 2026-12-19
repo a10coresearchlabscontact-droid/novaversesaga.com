@@ -116,3 +116,10 @@
 #nviResultCrest.nvi-tie-crests .nvi-group{flex:1;min-width:0}
 #nviResultCrest.nvi-tie-crests .nvi-original-crest{height:100px}
 }
+
+/* NV-067 — D.U.V.S. film captions and original MP4 download */
+.nvi-film-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px;margin:0 auto 4px}
+#nviDubsFilm .nvi-film-tool{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:1 1 140px;max-width:260px;min-height:44px;padding:8px 12px;border:1px solid #547891;border-radius:8px;background:#081a2c;color:#bde8ff;text-decoration:none;text-align:center;font:700 11px/1.35 system-ui;letter-spacing:.035em;cursor:pointer}
+#nviDubsFilm .nvi-film-tool[aria-pressed="true"]{border-color:#7edbff;color:#071724;background:#a6e5ff;box-shadow:0 0 12px #38bfff42}
+#nviDubsFilm .nvi-film-tool:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#nviFilmVideo::cue{color:#fff;background-color:rgba(0,0,0,.83)}
