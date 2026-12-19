@@ -83,3 +83,36 @@
 #nviWelcome{scroll-margin-top:12px}
 @media(prefers-reduced-motion:reduce){.nvi-dubs-transmission::before{animation:none}}
 }
+
+/* NV-066 — D.U.V.S. Cognitive Resonance Protocol */
+@media(max-width:900px) and (orientation:portrait), (max-width:1100px) and (max-height:600px) and (orientation:landscape) and (pointer:coarse){
+#nviQuiz{scroll-margin-top:12px;max-width:520px}
+.nvi-timing-option{display:flex;justify-content:center;align-items:center;gap:9px;font:13px/1.5 system-ui;color:#c6d8ea;min-height:44px;cursor:pointer}
+.nvi-timing-option input{width:20px;height:20px;accent-color:#75cfff}
+.nvi-test-notice[hidden]{display:none}
+.nvi-test-notice{color:#ffe4a2}
+.nvi-quiz-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nvi-clock{min-width:56px;padding:5px 10px;border:1px solid #5fbfe9;border-radius:999px;color:#bceeff;background:#061d32;font:700 16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+.nvi-clock.nvi-urgent{border-color:#f7b364;color:#ffd197}
+.nvi-clock.nvi-no-timer{font-size:10px}
+.nvi-countdown{height:7px;margin:10px 0 4px;border-radius:8px;overflow:hidden;background:#1a3045}
+.nvi-countdown span{height:100%;width:100%;display:block;background:linear-gradient(90deg,#329fe5,#8cefff);border-radius:8px}
+.nvi-quiz-header:has(.nvi-urgent)+.nvi-countdown span{background:#f7b364}
+.nvi-quiz-header:has(.nvi-no-timer)+.nvi-countdown{display:none}
+#nviQuiz .nvi-progress{height:3px;margin:6px 0 14px}
+#nviQuiz .nvi-question{min-height:2.7em;display:grid;place-items:center;margin:14px 0}
+#nviQuiz .nvi-answer{min-height:54px;display:flex;align-items:center;justify-content:flex-start;padding:12px 14px;touch-action:manipulation}
+#nviQuiz .nvi-visual-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nviQuiz .nvi-visual-answers .nvi-answer{min-width:0;min-height:118px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:9px;padding:9px 3px;margin:0;font-size:11px;overflow-wrap:anywhere}
+.nvi-stimulus{display:grid;place-items:center;width:clamp(40px,13vw,66px);height:clamp(40px,13vw,66px);font:700 clamp(24px,9vw,48px)/1 system-ui;color:#9be8ff;text-shadow:0 0 12px #57c8ff}
+.nvi-art-sphere-red,.nvi-art-sphere-green,.nvi-art-sphere-blue,.nvi-art-sphere-amber,.nvi-art-sphere-teal,.nvi-art-sphere-violet{border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff9,var(--orb) 37%,#040a14 115%);box-shadow:0 0 18px color-mix(in srgb,var(--orb) 65%,transparent),inset 0 0 6px #ffffff60}
+.nvi-art-sphere-red{--orb:#ef3951}.nvi-art-sphere-green{--orb:#52c477}.nvi-art-sphere-blue{--orb:#358bfa}.nvi-art-sphere-amber{--orb:#ed9d35}.nvi-art-sphere-teal{--orb:#26c6b9}.nvi-art-sphere-violet{--orb:#9f68ed}
+.nvi-art-sig-arrow::before{content:"↗"}.nvi-art-sig-grid::before{content:"▦"}.nvi-art-sig-star::before{content:"✦"}.nvi-art-sig-chevron::before{content:"❯"}.nvi-art-sig-orbit::before{content:"◎"}.nvi-art-sig-wave::before{content:"∿"}.nvi-art-sig-bolt::before{content:"ϟ"}.nvi-art-sig-spiral::before{content:"◉"}.nvi-art-sig-constellation::before{content:"⁙"}
+.nvi-art-shape-diamond::before,.nvi-art-shape-hex::before,.nvi-art-shape-circle::before{content:"";width:60%;height:60%;background:linear-gradient(135deg,#d0f5ff,#3297d2);filter:drop-shadow(0 0 8px #52b5ed)}
+.nvi-art-shape-diamond::before{transform:rotate(45deg);width:48%;height:48%}.nvi-art-shape-hex::before{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.nvi-art-shape-circle::before{border-radius:50%}
+.nvi-decision-status{min-height:1.6em;margin:10px 0 5px}
+#nviQuiz .nvi-subtle-btn{background:transparent;color:#a9bdd1;border-color:#55718a;font-size:11px;min-height:44px;max-width:210px}
+#nviResultCrest.nvi-tie-crests{display:flex;justify-content:center;gap:6px}
+#nviResultCrest.nvi-tie-crests .nvi-group{flex:1;min-width:0}
+#nviResultCrest.nvi-tie-crests .nvi-original-crest{height:100px}
+}
