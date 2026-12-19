@@ -495,27 +495,27 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <div id="nviAbout" role="dialog" aria-label="Astérios Institute" hidden><h3>ASTÉRIOS INSTITUTE</h3><p data-nvi="about"></p><button type="button" id="nviAboutClose" data-nvi="closeAbout">CLOSE</button></div>
 <p class="nvi-copy" data-nvi="intro">We do not prepare you for the world that exists, but for the one that is coming.</p>
 <div class="nvi-rule"></div>
-<button type="button" id="nviNext" class="nvi-next" aria-label="Continue to Dubs"><span class="nv-archipelago-chevron" aria-hidden="true"></span></button>
+<button type="button" id="nviNext" class="nvi-next" aria-label="Continue to Duvs"><span class="nv-archipelago-chevron" aria-hidden="true"></span></button>
 </div><div class="nvi-panel nvi-dubs-host" id="nviDubsHost">
 <p class="nvi-kicker">DIGITAL UBIQUITOUS VALEMONT SYSTEM</p><h3 class="nvi-title">D.U.V.S.™</h3>
-<p class="nvi-copy" id="nviDubsLine" aria-live="polite">Ooooooh… a new arrival! I’m D.U.V.S. — Dubs, for friends.</p>
+<p class="nvi-copy" id="nviDubsLine" aria-live="polite">Ooooooh… a new arrival! I’m D.U.V.S. — Duvs, for friends.</p>
 <div id="nviDubsFilm" class="nvi-dubs-film">
 <p class="nvi-kicker nvi-dubs-transmission" data-nvi="filmSignal">INCOMING TRANSMISSION</p>
-<h4 data-nvi="filmTitle">Meet Dubs</h4>
-<p class="nvi-copy" data-nvi="filmIntro">Before you discover your group, meet your resident AI. He has a few things to tell you.</p>
+<h4 data-nvi="filmTitle">Meet Duvs</h4>
+<p class="nvi-copy" data-nvi="filmIntro">Before you discover your Asterios Institute group, meet your resident AI. He has a few things to tell you.</p>
 <div class="nvi-film-screen">
 <button type="button" id="nviFilmPlay" class="nvi-film-play" aria-controls="nviFilmVideo">
 <img src="video/dubs-poster-v2.jpg" width="1440" height="810" loading="lazy" alt="">
 <span class="nvi-film-play-icon" aria-hidden="true">▶</span>
-<span class="nvi-film-play-label" data-nvi="filmPlay">WATCH DUBS</span>
+<span class="nvi-film-play-label" data-nvi="filmPlay">WATCH DUVS</span>
 </button>
-<video id="nviFilmVideo" controls playsinline webkit-playsinline preload="none" poster="video/dubs-poster-v2.jpg" aria-label="Dubs introduction" hidden>
+<video id="nviFilmVideo" controls playsinline webkit-playsinline preload="none" poster="video/dubs-poster-v2.jpg" aria-label="Duvs introduction" hidden>
 <source src="video/dubs-introduction-v1.mp4" type="video/mp4">
 </video>
 </div>
 <p class="nvi-film-meta" data-nvi="filmMeta">Orientation film · 2:47 · English audio</p>
 <p id="nviFilmStatus" class="nvi-note" role="status" hidden></p>
-<button type="button" class="nvi-btn nvi-film-continue" id="nviFilmContinue" data-nvi="filmContinue">CONTINUE TO GROUP SELECTION ↓</button>
+<button type="button" class="nvi-btn nvi-film-continue" id="nviFilmContinue" data-nvi="filmContinue">SCROLL DOWN TO TAKE THE TEST ↓</button>
 </div>
 </div>
 <div class="nvi-panel nvi-reveal" id="nviWelcome">
@@ -620,7 +620,7 @@ function nvShowHome(){
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
  nvWanted=true;nvRememberMusic('true');nvSyncMusic();
- try{history.replaceState(history.state,'',location.pathname+'?v=061')}catch{}window.scrollTo(0,0);
+ try{history.replaceState(history.state,'',location.pathname+'?v=062')}catch{}window.scrollTo(0,0);
 }
 function nvFallback(){
  if(nvIntroPhase==='home')return;
@@ -851,7 +851,7 @@ window.addEventListener('nv:institute-language',e=>setSiteLanguage(e.detail));wi
 setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
-</script><script src="institute.js?v=060"></script><script>
+</script><script src="institute.js?v=062"></script><script>
 (()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent,chosenDevice=null;
 const installed=()=>standalone.matches||navigator.standalone===true;
 const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
