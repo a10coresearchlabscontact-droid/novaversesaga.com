@@ -505,11 +505,11 @@ html.nv-intro-open,html.nv-intro-open body{overflow:hidden;background:#000}
 <p class="nvi-copy" data-nvi="filmIntro">Before you discover your group, meet your resident AI. He has a few things to tell you.</p>
 <div class="nvi-film-screen">
 <button type="button" id="nviFilmPlay" class="nvi-film-play" aria-controls="nviFilmVideo">
-<img src="video/dubs-poster-v1.jpg" width="720" height="406" loading="lazy" alt="">
+<img src="video/dubs-poster-v2.jpg" width="1440" height="810" loading="lazy" alt="">
 <span class="nvi-film-play-icon" aria-hidden="true">▶</span>
 <span class="nvi-film-play-label" data-nvi="filmPlay">WATCH DUBS</span>
 </button>
-<video id="nviFilmVideo" controls playsinline webkit-playsinline preload="none" poster="video/dubs-poster-v1.jpg" aria-label="Dubs introduction" hidden>
+<video id="nviFilmVideo" controls playsinline webkit-playsinline preload="none" poster="video/dubs-poster-v2.jpg" aria-label="Dubs introduction" hidden>
 <source src="video/dubs-introduction-v1.mp4" type="video/mp4">
 </video>
 </div>
@@ -620,7 +620,7 @@ function nvShowHome(){
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
  nvWanted=true;nvRememberMusic('true');nvSyncMusic();
- try{history.replaceState(history.state,'',location.pathname+'?v=060')}catch{}window.scrollTo(0,0);
+ try{history.replaceState(history.state,'',location.pathname+'?v=061')}catch{}window.scrollTo(0,0);
 }
 function nvFallback(){
  if(nvIntroPhase==='home')return;
