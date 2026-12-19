@@ -620,7 +620,7 @@ function nvShowHome(){
  nvIntro.hidden=true;nvSkip.hidden=true;document.documentElement.classList.remove('nv-intro-open');
  nvMain.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden')});
  nvWanted=true;nvRememberMusic('true');nvSyncMusic();
- try{history.replaceState(history.state,'',location.pathname+'?v=062')}catch{}window.scrollTo(0,0);
+ try{history.replaceState(history.state,'',location.pathname+'?v=063')}catch{}window.scrollTo(0,0);
 }
 function nvFallback(){
  if(nvIntroPhase==='home')return;
@@ -851,7 +851,7 @@ window.addEventListener('nv:institute-language',e=>setSiteLanguage(e.detail));wi
 setSiteLanguage(read('nvSiteLang',read('nvUniverseLang','en')));
 syncMobile();
 })();
-</script><script src="institute.js?v=062"></script><script>
+</script><script src="institute.js?v=063"></script><script>
 (()=>{const b=document.getElementById('nvInstall'),help=document.getElementById('nvInstallHelp'),enter=document.getElementById('enterButton'),standalone=matchMedia('(display-mode: standalone)'),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobile=apple||/Android/i.test(navigator.userAgent);let promptEvent,chosenDevice=null;
 const installed=()=>standalone.matches||navigator.standalone===true;
 const sync=()=>{b.hidden=installed()||(!mobile&&!promptEvent)||enter.hidden;};
