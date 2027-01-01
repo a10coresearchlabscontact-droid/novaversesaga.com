@@ -15,12 +15,79 @@ Object.assign(words.en,{filmSignal:'INCOMING TRANSMISSION',filmTitle:'Meet Duvs'
 Object.assign(words.es,{filmSignal:'TRANSMISIÓN ENTRANTE',filmTitle:'Conoce a Duvs',filmIntro:'Antes de descubrir tu grupo del Instituto Astérios, conoce a tu IA residente. Tiene algunas cosas que contarte.',filmPlay:'VER A DUVS',filmMeta:'Video de orientación · 2:55 · Audio en inglés',filmContinue:'DESLIZA HACIA ABAJO PARA HACER LA PRUEBA ↓',filmError:'No se pudo cargar el video. Inténtalo de nuevo o desliza hacia abajo para hacer la prueba.',filmLabel:'Presentación de Duvs',filmSubsOff:'CC · ESPAÑOL: NO',filmSubsOn:'CC · ESPAÑOL: SÍ',filmDownload:'↓ DESCARGAR VIDEO'});
 Object.assign(words.en,{resonance:'COGNITIVE RESONANCE PROTOCOL',testIntro:'10 quick decisions. Up to 15 seconds each. Choose your first instinct. No going back.',untimed:'Play without a time limit',skip:'SKIP',timedOut:'Time expired. Moving to the next decision.',skipped:'Decision skipped.',insufficient:'Not enough responses to recommend a group. Try again when you are ready, or play without a time limit.',multiple:'MULTIPLE RESONANCES DETECTED',chooseTie:'Choose between your equally matched groups.',noTimer:'NO TIMER'});
 Object.assign(words.es,{resonance:'PROTOCOLO DE RESONANCIA COGNITIVA',testIntro:'10 decisiones rápidas. Hasta 15 segundos por pregunta. Confía en tu instinto. No podrás retroceder.',untimed:'Jugar sin límite de tiempo',skip:'OMITIR',timedOut:'Se agotó el tiempo. Siguiente decisión.',skipped:'Decisión omitida.',insufficient:'No hay suficientes respuestas para recomendarte un grupo. Inténtalo cuando estés listo o juega sin límite de tiempo.',multiple:'MÚLTIPLES RESONANCIAS DETECTADAS',chooseTie:'Elige entre los grupos con la misma afinidad.',noTimer:'SIN TEMPORIZADOR'});
+Object.assign(words.en,{filmDownloadPreparing:'PREPARING VIDEO…',filmDownloadReady:'SAVE TO FILES',filmDownloadSharing:'OPENING SAVE OPTIONS…',filmDownloadWait:'Preparing your selected video. Please wait.',filmDownloadChoose:'Video ready. Tap SAVE TO FILES, then choose Save to Files and your folder.',filmDownloadFallback:'Use your browser’s download options to save the video.',filmDownloadRetry:'Could not prepare the video for sharing. Tap Download Video to try again.'});
+Object.assign(words.es,{filmDownloadPreparing:'PREPARANDO VIDEO…',filmDownloadReady:'GUARDAR EN ARCHIVOS',filmDownloadSharing:'ABRIENDO OPCIONES…',filmDownloadWait:'Preparando el video seleccionado. Espera un momento.',filmDownloadChoose:'Video listo. Toca GUARDAR EN ARCHIVOS, elige Guardar en Archivos y selecciona tu carpeta.',filmDownloadFallback:'Usa las opciones de descarga de tu navegador para guardar el video.',filmDownloadRetry:'No se pudo preparar el video para compartir. Toca Descargar video para intentarlo de nuevo.'});
 const film=$('nviFilmVideo'),filmPlay=$('nviFilmPlay'),filmStatus=$('nviFilmStatus');
 const spanishTrack=$('nviSpanishSubs'),spanishToggle=$('nviFilmSubtitles');
+const filmDownload=$('nviFilmDownload'),filmDownloadStatus=$('nviFilmDownloadStatus');
+const downloadVariants={
+ clean:{url:'video/dubs-introduction-v1.mp4?v=068',name:'D.U.V.S.-Asterios-Institute.mp4'},
+ es:{url:'video/dubs-introduction-es-v1.mp4?v=069',name:'D.U.V.S.-Asterios-Institute-ES.mp4'}
+};
+let downloadKey=null,downloadState='idle',preparedFile=null,downloadController=null,downloadGeneration=0;
+function selectedDownload(){return spanishTrack.track.mode==='showing'?'es':'clean'}
+function syncFilmDownload(){
+ const key=selectedDownload();
+ if(key!==downloadKey){
+  downloadGeneration++;downloadController?.abort();downloadController=null;preparedFile=null;downloadState='idle';downloadKey=key;
+ }
+ const variant=downloadVariants[key];
+ filmDownload.href=variant.url;filmDownload.download=variant.name;
+ const busy=downloadState==='loading'||downloadState==='sharing';
+ filmDownload.setAttribute('aria-busy',String(busy));
+ filmDownload.setAttribute('aria-disabled',String(busy));
+ filmDownload.textContent=t(({loading:'filmDownloadPreparing',ready:'filmDownloadReady',sharing:'filmDownloadSharing'})[downloadState]||'filmDownload');
+ const message=({loading:'filmDownloadWait',ready:'filmDownloadChoose',fallback:'filmDownloadFallback',error:'filmDownloadRetry'})[downloadState];
+ filmDownloadStatus.hidden=!message;filmDownloadStatus.textContent=message?t(message):'';
+}
+function canShareVideo(file){
+ try{return typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})}catch{return false}
+}
+function supportsVideoSharing(){
+ try{return canShareVideo(new File([new Uint8Array([0])],'video.mp4',{type:'video/mp4'}))}catch{return false}
+}
+async function sharePreparedVideo(generation){
+ if(generation!==downloadGeneration||!preparedFile)return;
+ const file=preparedFile;
+ if(!canShareVideo(file)){downloadState='fallback';syncFilmDownload();return}
+ downloadState='sharing';syncFilmDownload();
+ try{
+  // Call the native share sheet from a fresh user gesture. iOS offers Save to Files here.
+  await navigator.share({files:[file]});
+  if(generation===downloadGeneration)downloadState='ready';
+ }catch(error){
+  if(generation===downloadGeneration)downloadState=error?.name==='AbortError'||error?.name==='NotAllowedError'?'ready':'fallback';
+ }finally{if(generation===downloadGeneration)syncFilmDownload()}
+}
+filmDownload.addEventListener('click',async event=>{
+ // Read the actual track on click, including changes made in the native video controls.
+ syncFilmDownload();
+ if(downloadState==='fallback'||!supportsVideoSharing())return;
+ event.preventDefault();
+ if(downloadState==='loading'||downloadState==='sharing')return;
+ const generation=downloadGeneration;
+ if(downloadState==='ready'&&preparedFile){await sharePreparedVideo(generation);return}
+ const variant=downloadVariants[downloadKey],controller=new AbortController();
+ downloadController=controller;downloadState='loading';syncFilmDownload();
+ try{
+  const response=await fetch(variant.url,{signal:controller.signal});
+  if(!response.ok)throw new Error('video download failed');
+  const blob=await response.blob();
+  if(!blob.size||!/^video\/mp4(?:;|$)/i.test(response.headers.get('content-type')||blob.type))throw new Error('invalid video response');
+  if(generation!==downloadGeneration)return;
+  preparedFile=new File([blob],variant.name,{type:'video/mp4'});
+  downloadState=canShareVideo(preparedFile)?'ready':'fallback';syncFilmDownload();
+  // A long fetch can expire Safari's transient activation. A second tap is always available.
+  if(downloadState==='ready'&&navigator.userActivation?.isActive)await sharePreparedVideo(generation);
+ }catch(error){
+  if(generation===downloadGeneration){downloadState='error';preparedFile=null;syncFilmDownload()}
+ }finally{if(generation===downloadGeneration)downloadController=null}
+});
 function syncSpanishSubtitles(){
  const on=spanishTrack.track.mode==='showing';
  spanishToggle.setAttribute('aria-pressed',String(on));
  spanishToggle.textContent=t(on?'filmSubsOn':'filmSubsOff');
+ syncFilmDownload();
 }
 spanishToggle.addEventListener('click',()=>{
  spanishTrack.track.mode=spanishTrack.track.mode==='showing'?'disabled':'showing';
